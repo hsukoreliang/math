@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第七單元 公斤與公克 — NC-2-12-2 認識重量並進行重量的直接、間接與個別單位比較</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fff7ed;
+            color: #1e293b;
+        }
+        .math-font {
+            font-family: 'Roboto Mono', 'Noto Sans TC', monospace;
+        }
+        /* 隱藏數字輸入框上下箭頭 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* 錯誤晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* 答對彈跳動畫 */
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-6">
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-2xl space-y-5">
+
+        <!-- 1. 頂部教學重點卡片 (暖橘與大地色系國小數學學習單風格) -->
+        <header class="bg-white border border-orange-200 border-l-[6px] border-l-orange-600 rounded-r-xl rounded-l-sm shadow-sm p-4 sm:p-5">
+            <h1 class="text-base sm:text-lg font-bold text-orange-800 leading-snug mb-2.5">
+                第七單元 公斤與公克 — NC-2-12-2 認識重量並進行重量的直接、間接與個別單位比較
+            </h1>
+            <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5">
+                <p class="font-bold text-slate-900">重點提醒（對應課綱 N-2-12）：</p>
+                <ul class="space-y-1.5 pl-1">
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-orange-800 bg-orange-100 border border-orange-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">直接比較</span>
+                        <span>用天平（或蹺蹺板）同時比較兩個物品，<strong class="text-rose-700">往下沉（較低）</strong>的那一邊比較重，<strong class="text-sky-700">往上翹（較高）</strong>的那一邊比較輕；兩邊一樣平表示<strong class="text-emerald-700">一樣重</strong>。</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">間接比較</span>
+                        <span>當兩個物品無法直接放上同一個天平比較時，可以透過「第三個物品」來傳遞比較（例如：甲比乙重，乙比丙重，所以甲最重、丙最輕）。</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-teal-800 bg-teal-100 border border-teal-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">個別單位比較</span>
+                        <span>把物品分別和相同大小的「花片」、「白色積木」或「10 元硬幣」放在天平兩端保持水平，使用的個別單位數量越多，表示物品越重。</span>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- 小節標題與進度指示 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-orange-600 rounded-full inline-block"></span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+                    重量大小比比看
+                </h2>
+            </div>
+            <span id="progress-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-900">
+                基礎範例：第 1 題 / 共 6 題
+            </span>
+        </div>
+
+        <!-- 2. 單題互動卡片 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-md overflow-hidden">
+
+            <!-- 頂部工具列：題號、題型標籤與「顯示重量比較小提示」切換按鈕 -->
+            <div class="bg-gradient-to-r from-orange-50 to-amber-50 border-b border-slate-200 py-3.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="question-number-badge" class="math-font text-sm sm:text-base font-extrabold text-orange-900 bg-white px-2.5 py-0.5 rounded-md border border-orange-300">
+                        (1)
+                    </span>
+                    <span id="category-badge" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-orange-600 text-white shadow-2xs">
+                        直接比較
+                    </span>
+                </div>
+
+                <!-- 顯示重量比較小提示開關 -->
+                <button type="button" id="btn-toggle-hint" onclick="toggleVisualHint()"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-orange-900 bg-white border border-orange-300 hover:bg-orange-50 active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <span>⚖️</span>
+                    <span id="hint-btn-text">顯示重量比較小提示</span>
+                </button>
+            </div>
+
+            <!-- 題目作答主區域 -->
+            <div class="p-4 sm:p-7 flex flex-col items-center justify-center bg-white">
+
+                <!-- 高解析度動態 SVG 天平視覺化區 -->
+                <div id="svg-illustration-wrapper" class="w-full max-w-[480px] bg-amber-50/40 border border-slate-200 rounded-2xl p-2.5 sm:p-3.5 mb-5 flex items-center justify-center">
+                    <svg id="scale-svg" viewBox="0 0 480 230" class="w-full h-auto select-none" aria-label="天平重量比較圖示">
+                        <!-- 由 JavaScript 動態繪製 -->
+                    </svg>
+                </div>
+
+                <!-- 題目敘述與互動作答區 -->
+                <div id="question-content-area" class="w-full flex flex-col items-center justify-center gap-4 text-base sm:text-xl font-bold text-slate-800">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+
+                <!-- 即時回饋與教學引導顯示區 -->
+                <div id="feedback-box" class="w-full max-w-lg mt-5 min-h-[3.75rem] flex items-center justify-center">
+                    <p class="text-slate-400 text-sm text-center">
+                        請選擇或填寫答案後，按 Enter 鍵或點擊下方「對答案」按鈕
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 底部主操作按鈕區：對答案、下一題 -->
+        <footer class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button type="button" id="btn-check" onclick="checkAnswer()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-orange-600 hover:bg-orange-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>✔</span>
+                <span>對答案</span>
+            </button>
+
+            <button type="button" id="btn-next" onclick="nextQuestion()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-orange-950 bg-orange-100 border-2 border-orange-300 hover:bg-orange-200 active:scale-95 transition-all text-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>下一題</span>
+                <span>➔</span>
+            </button>
+        </footer>
+
+        <!-- 4. 作答紀錄與學習統計區塊 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-sm overflow-hidden mt-6">
+            <!-- 紀錄標題與操作按鈕列 -->
+            <div class="bg-gradient-to-r from-orange-50 to-amber-50 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📋</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800">作答紀錄</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportCSV()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-orange-900 bg-white border border-orange-300 hover:bg-orange-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>📥</span>
+                        <span>匯出紀錄 (CSV)</span>
+                    </button>
+                    <button type="button" id="btn-clear-history" onclick="requestClearHistory()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>🗑️</span>
+                        <span>清除紀錄</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 統計數據卡片列 -->
+            <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50/70 border-b border-slate-200 py-3 px-2 text-center">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">總作答次數</div>
+                    <div id="stat-total" class="math-font text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對次數</div>
+                    <div id="stat-correct" class="math-font text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對率</div>
+                    <div id="stat-accuracy" class="math-font text-lg sm:text-xl font-extrabold text-orange-700 mt-0.5">0%</div>
+                </div>
+            </div>
+
+            <!-- 作答紀錄表格 -->
+            <div class="overflow-x-auto max-h-80 overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-14">序號</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題型分類</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題目內容</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">你的答案</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center">結果</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">作答時間</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
+                                尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 內建 (1) 至 (6) 典型例題庫，完整涵蓋 NC-2-12-2 直接比較、間接比較與個別單位比較：
+         * (1) 直接比較－傾斜（西瓜 vs 蘋果，天平向左傾斜 -> 西瓜比較重）
+         * (2) 直接比較－水平平衡（兩本相同的字典放天平兩端 -> 一樣重）
+         * (3) 直接比較－判斷較輕（書包 vs 鉛筆盒，天平向左傾斜 -> 鉛筆盒比較輕）
+         * (4) 間接比較－三物遞移推理（鳳梨比芒果重，芒果比奇異果重 -> 最重：鳳梨、最輕：奇異果）
+         * (5) 個別單位比較－花片（訂書機 5 個花片、水壺 9 個花片 -> 水壺比較重，相差 4 個花片）
+         * (6) 個別單位比較－白色積木（馬克杯 8 個白色積木、小剪刀 4 個白色積木 -> 馬克杯比較重，相差 4 個白色積木）
+         */
+        const presetQuestions = [
+            {
+                mode: 'direct',
+                category: '直接比較',
+                labelNo: 1,
+                leftItem: { name: '西瓜', icon: '🍉' },
+                rightItem: { name: '蘋果', icon: '🍎' },
+                tiltAngle: -14, // 負值代表左邊往下沉（左重右輕）
+                askTarget: 'heavier', // 問哪一個比較重
+                questionText: '觀察天平兩端的傾斜方向，哪一個水果比較重？',
+                options: ['西瓜', '蘋果', '一樣重'],
+                correctOption: '西瓜',
+                explanation: '天平左邊往下沉（較低），代表左邊的「西瓜」比較重！'
+            },
+            {
+                mode: 'direct',
+                category: '直接比較',
+                labelNo: 2,
+                leftItem: { name: '紅字典', icon: '📕' },
+                rightItem: { name: '藍字典', icon: '📘' },
+                tiltAngle: 0, // 0 度代表水平平衡（一樣重）
+                askTarget: 'relation',
+                questionText: '把紅字典和藍字典放在天平兩端，天平保持水平一樣平。它們誰比較重？',
+                options: ['紅字典比較重', '藍字典比較重', '一樣重'],
+                correctOption: '一樣重',
+                explanation: '天平兩端保持水平（沒有傾斜），代表紅字典和藍字典「一樣重」！'
+            },
+            {
+                mode: 'direct',
+                category: '直接比較',
+                labelNo: 3,
+                leftItem: { name: '書包', icon: '🎒' },
+                rightItem: { name: '鉛筆盒', icon: '🖍️' },
+                tiltAngle: -15, // 左邊書包往下沉，右邊鉛筆盒往上翹
+                askTarget: 'lighter', // 問哪一個比較輕
+                questionText: '觀察天平的傾斜方向，哪一個物品「比較輕」？',
+                options: ['書包', '鉛筆盒', '一樣重'],
+                correctOption: '鉛筆盒',
+                explanation: '天平往上翹（較高）的那一邊比較輕，所以右邊的「鉛筆盒」比較輕！'
+            },
+            {
+                mode: 'indirect',
+                category: '間接比較',
+                labelNo: 4,
+                scale1: { left: { name: '鳳梨', icon: '🍍' }, right: { name: '芒果', icon: '🥭' }, tiltAngle: -12 },
+                scale2: { left: { name: '芒果', icon: '🥭' }, right: { name: '奇異果', icon: '🥝' }, tiltAngle: -12 },
+                relationChain: '鳳梨 > 芒果 > 奇異果',
+                questionText: '觀察兩個天平：「鳳梨比芒果重」，而且「芒果比奇異果重」。請問哪一個「最重」，哪一個「最輕」？',
+                choices: ['鳳梨', '芒果', '奇異果'],
+                correctMax: '鳳梨',
+                correctMin: '奇異果',
+                explanation: '因為鳳梨比芒果重，芒果又比奇異果重（鳳梨 > 芒果 > 奇異果），所以「鳳梨」最重、「奇異果」最輕！'
+            },
+            {
+                mode: 'unit',
+                category: '個別單位比較',
+                labelNo: 5,
+                unitType: 'counter', // 花片
+                unitName: '花片',
+                itemA: { name: '訂書機', icon: '📎', count: 5 },
+                itemB: { name: '水壺', icon: '🧴', count: 9 },
+                correctLarger: '水壺',
+                correctDiff: 4,
+                questionText: '用相同大小的「花片」測量重量，數數看各和幾個花片一樣重，並比出誰比較重：',
+                explanation: '訂書機和 5 個花片一樣重，水壺和 9 個花片一樣重，9 − 5 = 4，所以「水壺」比較重，相差 4 個花片！'
+            },
+            {
+                mode: 'unit',
+                category: '個別單位比較',
+                labelNo: 6,
+                unitType: 'cube', // 白色積木
+                unitName: '白色積木',
+                itemA: { name: '馬克杯', icon: '☕', count: 8 },
+                itemB: { name: '小剪刀', icon: '✂️', count: 4 },
+                correctLarger: '馬克杯',
+                correctDiff: 4,
+                questionText: '用相同大小的「白色積木」測量重量，數數看各和幾個白色積木一樣重，並比出誰比較重：',
+                explanation: '馬克杯和 8 個白色積木一樣重，小剪刀和 4 個白色積木一樣重，8 − 4 = 4，所以「馬克杯」比較重，相差 4 個白色積木！'
+            }
+        ];
+
+        const STORAGE_KEY = 'nc_2_12_2_weight_comparison_history_v1';
+
+        let currentIndex = 0;
+        let currentQuestion = Object.assign({}, presetQuestions[0]);
+        let solvedCount = 0;
+        let attemptHistory = [];
+        let showVisualHint = false;
+        let isCurrentSolved = false;
+        let confirmClearTimeout = null;
+
+        // 選擇題型點選狀態
+        let selectedOption = '';
+        let selectedMax = '';
+        let selectedMin = '';
+        let selectedLarger = '';
+
+        /**
+         * 第 (7) 題起隨機出題：在直接比較、間接比較、個別單位比較三種題型間輪流產生
+         */
+        function generateRandomQuestion(index) {
+            const labelNo = index + 1;
+            const cycle = (index - presetQuestions.length) % 3;
+
+            const objectPool = [
+                { name: '大西瓜', icon: '🍉' },
+                { name: '鳳梨', icon: '🍍' },
+                { name: '字典', icon: '📘' },
+                { name: '水壺', icon: '🧴' },
+                { name: '香蕉', icon: '🍌' },
+                { name: '橘子', icon: '🍊' },
+                { name: '玩具車', icon: '🚗' },
+                { name: '泰迪熊', icon: '🧸' },
+                { name: '牛奶盒', icon: '🥛' },
+                { name: '草莓', icon: '🍓' }
+            ];
+
+            if (cycle === 0) {
+                // 隨機直接比較（左傾斜、右傾斜或水平平衡）
+                const idx1 = Math.floor(Math.random() * objectPool.length);
+                let idx2 = Math.floor(Math.random() * objectPool.length);
+                while (idx2 === idx1) idx2 = Math.floor(Math.random() * objectPool.length);
+
+                const leftItem = objectPool[idx1];
+                const rightItem = objectPool[idx2];
+                const tiltRoll = Math.random();
+
+                if (tiltRoll < 0.25) {
+                    // 水平平衡
+                    return {
+                        mode: 'direct',
+                        category: '直接比較',
+                        labelNo,
+                        leftItem,
+                        rightItem,
+                        tiltAngle: 0,
+                        askTarget: 'relation',
+                        questionText: `觀察天平兩端保持水平一樣平，「${leftItem.name}」和「${rightItem.name}」誰比較重？`,
+                        options: [`${leftItem.name}比較重`, `${rightItem.name}比較重`, '一樣重'],
+                        correctOption: '一樣重',
+                        explanation: `天平兩端一樣平（沒有傾斜），代表${leftItem.name}和${rightItem.name}「一樣重」！`
+                    };
+                } else {
+                    const leftHeavier = tiltRoll < 0.625;
+                    const tiltAngle = leftHeavier ? -(Math.floor(Math.random() * 5) + 12) : (Math.floor(Math.random() * 5) + 12);
+                    const askLighter = Math.random() < 0.4;
+                    const heavierName = leftHeavier ? leftItem.name : rightItem.name;
+                    const lighterName = leftHeavier ? rightItem.name : leftItem.name;
+
+                    if (askLighter) {
+                        return {
+                            mode: 'direct',
+                            category: '直接比較',
+                            labelNo,
+                            leftItem,
+                            rightItem,
+                            tiltAngle,
+                            askTarget: 'lighter',
+                            questionText: '觀察天平的傾斜方向，哪一個物品「比較輕」？',
+                            options: [leftItem.name, rightItem.name, '一樣重'],
+                            correctOption: lighterName,
+                            explanation: `天平往上翹（較高）的那一邊比較輕，所以「${lighterName}」比較輕！`
+                        };
+                    } else {
+                        return {
+                            mode: 'direct',
+                            category: '直接比較',
+                            labelNo,
+                            leftItem,
+                            rightItem,
+                            tiltAngle,
+                            askTarget: 'heavier',
+                            questionText: '觀察天平的傾斜方向，哪一個物品「比較重」？',
+                            options: [leftItem.name, rightItem.name, '一樣重'],
+                            correctOption: heavierName,
+                            explanation: `天平往下沉（較低）的那一邊比較重，所以「${heavierName}」比較重！`
+                        };
+                    }
+                }
+            } else if (cycle === 1) {
+                // 隨機間接比較（三物遞移推理）
+                const shuffled = [...objectPool].sort(() => Math.random() - 0.5).slice(0, 3);
+                const heavyItem = shuffled[0];
+                const midItem = shuffled[1];
+                const lightItem = shuffled[2];
+
+                // 隨機安排天平一與天平二的左右擺放方向
+                const s1LeftHeavy = Math.random() < 0.5;
+                const s2LeftHeavy = Math.random() < 0.5;
+
+                const scale1 = s1LeftHeavy
+                    ? { left: heavyItem, right: midItem, tiltAngle: -12 }
+                    : { left: midItem, right: heavyItem, tiltAngle: 12 };
+
+                const scale2 = s2LeftHeavy
+                    ? { left: midItem, right: lightItem, tiltAngle: -12 }
+                    : { left: lightItem, right: midItem, tiltAngle: 12 };
+
+                const displayChoices = [heavyItem.name, midItem.name, lightItem.name].sort(() => Math.random() - 0.5);
+
+                return {
+                    mode: 'indirect',
+                    category: '間接比較',
+                    labelNo,
+                    scale1,
+                    scale2,
+                    relationChain: `${heavyItem.name} > ${midItem.name} > ${lightItem.name}`,
+                    questionText: `觀察兩個天平的結果，推理出「${heavyItem.name}」、「${midItem.name}」、「${lightItem.name}」之中，哪一個「最重」，哪一個「最輕」？`,
+                    choices: displayChoices,
+                    correctMax: heavyItem.name,
+                    correctMin: lightItem.name,
+                    explanation: `從天平一知道「${heavyItem.name}比${midItem.name}重」，從天平二知道「${midItem.name}比${lightItem.name}重」，所以「${heavyItem.name}」最重、「${lightItem.name}」最輕！`
+                };
+            } else {
+                // 隨機個別單位比較（花片、白色積木或 10 元硬幣，數量 4 ~ 11）
+                const unitPool = [
+                    { type: 'counter', name: '花片' },
+                    { type: 'cube', name: '白色積木' },
+                    { type: 'coin', name: '10 元硬幣' }
+                ];
+                const chosenUnit = unitPool[Math.floor(Math.random() * unitPool.length)];
+                const smallItems = [
+                    { name: '訂書機', icon: '📎' },
+                    { name: '膠水', icon: '🧴' },
+                    { name: '小剪刀', icon: '✂️' },
+                    { name: '馬克杯', icon: '☕' },
+                    { name: '削鉛筆機', icon: '✏️' },
+                    { name: '玩具車', icon: '🚗' }
+                ];
+                const picked = [...smallItems].sort(() => Math.random() - 0.5).slice(0, 2);
+
+                const countA = Math.floor(Math.random() * 7) + 4; // 4 ~ 10
+                let countB = Math.floor(Math.random() * 7) + 4;
+                while (countB === countA) {
+                    countB = Math.floor(Math.random() * 7) + 4;
+                }
+
+                const largerName = countA > countB ? picked[0].name : picked[1].name;
+                const diff = Math.abs(countA - countB);
+
+                return {
+                    mode: 'unit',
+                    category: '個別單位比較',
+                    labelNo,
+                    unitType: chosenUnit.type,
+                    unitName: chosenUnit.name,
+                    itemA: { name: picked[0].name, icon: picked[0].icon, count: countA },
+                    itemB: { name: picked[1].name, icon: picked[1].icon, count: countB },
+                    correctLarger: largerName,
+                    correctDiff: diff,
+                    questionText: `用相同大小的「${chosenUnit.name}」測量重量，數數看各和幾個${chosenUnit.name}一樣重，並比出誰比較重：`,
+                    explanation: `${picked[0].name}和 ${countA} 個${chosenUnit.name}一樣重，${picked[1].name}和 ${countB} 個${chosenUnit.name}一樣重，相差 ${diff} 個，所以「${largerName}」比較重！`
+                };
+            }
+        }
+
+        /**
+         * 繪製單一木質／金屬天平組件的 SVG 字串
+         * @param {Object} cfg - { cx, baseY, armHalfLen, tiltAngle, leftRender, rightRender, title }
+         */
+        function drawBalanceScaleSVG(cfg) {
+            const { cx, baseY, armHalfLen, tiltAngle, leftRender, rightRender, title } = cfg;
+            const pivotY = baseY - 72;
+            const rad = (tiltAngle * Math.PI) / 180;
+
+            const leftX = cx - armHalfLen * Math.cos(rad);
+            const leftY = pivotY - armHalfLen * Math.sin(rad);
+            const rightX = cx + armHalfLen * Math.cos(rad);
+            const rightY = pivotY + armHalfLen * Math.sin(rad);
+
+            const panDrop = 28;
+            const panW = armHalfLen * 0.78;
+            const leftPanY = leftY + panDrop;
+            const rightPanY = rightY + panDrop;
+
+            let s = '';
+
+            // 標題標籤（若有的話）
+            if (title) {
+                s += `
+                    <rect x="${cx - 46}" y="8" width="92" height="22" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+                    <text x="${cx}" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${title}</text>
+                `;
+            }
+
+            // 木質底座與金屬立柱
+            s += `
+                <rect x="${cx - 46}" y="${baseY - 12}" width="92" height="12" rx="5" fill="#92400e" stroke="#451a03" stroke-width="2" />
+                <rect x="${cx - 6}" y="${pivotY}" width="12" height="${baseY - pivotY - 10}" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+            `;
+
+            // 水平基準虛線（開啟小提示時顯示）
+            if (showVisualHint) {
+                s += `
+                    <line x1="${cx - armHalfLen - 18}" y1="${pivotY}" x2="${cx + armHalfLen + 18}" y2="${pivotY}"
+                        stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4" />
+                `;
+            }
+
+            // 傾斜橫桿
+            s += `
+                <line x1="${leftX.toFixed(1)}" y1="${leftY.toFixed(1)}" x2="${rightX.toFixed(1)}" y2="${rightY.toFixed(1)}"
+                    stroke="#b45309" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="${cx}" cy="${pivotY}" r="7" fill="#f59e0b" stroke="#1e293b" stroke-width="2.2" />
+            `;
+
+            // 左秤盤吊線與秤盤
+            s += `
+                <line x1="${leftX.toFixed(1)}" y1="${leftY.toFixed(1)}" x2="${(leftX - panW * 0.42).toFixed(1)}" y2="${leftPanY.toFixed(1)}" stroke="#475569" stroke-width="1.8" />
+                <line x1="${leftX.toFixed(1)}" y1="${leftY.toFixed(1)}" x2="${(leftX + panW * 0.42).toFixed(1)}" y2="${leftPanY.toFixed(1)}" stroke="#475569" stroke-width="1.8" />
+                <path d="M ${(leftX - panW / 2).toFixed(1)} ${leftPanY.toFixed(1)} Q ${leftX.toFixed(1)} ${(leftPanY + 11).toFixed(1)} ${(leftX + panW / 2).toFixed(1)} ${leftPanY.toFixed(1)} Z"
+                    fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+            `;
+
+            // 右秤盤吊線與秤盤
+            s += `
+                <line x1="${rightX.toFixed(1)}" y1="${rightY.toFixed(1)}" x2="${(rightX - panW * 0.42).toFixed(1)}" y2="${rightPanY.toFixed(1)}" stroke="#475569" stroke-width="1.8" />
+                <line x1="${rightX.toFixed(1)}" y1="${rightY.toFixed(1)}" x2="${(rightX + panW * 0.42).toFixed(1)}" y2="${rightPanY.toFixed(1)}" stroke="#475569" stroke-width="1.8" />
+                <path d="M ${(rightX - panW / 2).toFixed(1)} ${rightPanY.toFixed(1)} Q ${rightX.toFixed(1)} ${(rightPanY + 11).toFixed(1)} ${(rightX + panW / 2).toFixed(1)} ${rightPanY.toFixed(1)} Z"
+                    fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+            `;
+
+            // 繪製左右盤上的內容物
+            s += leftRender(leftX, leftPanY);
+            s += rightRender(rightX, rightPanY);
+
+            return s;
+        }
+
+        /**
+         * 繪製個別單位堆疊圖示（花片、白色積木、10 元硬幣）
+         */
+        function drawUnitStack(cx, panY, count, unitType) {
+            let s = '';
+            const perCol = 5; // 每排最多疊 5 個，超過往旁邊排第二列
+            const cols = Math.ceil(count / perCol);
+            const colSpacing = unitType === 'cube' ? 20 : 24;
+            const startX = cx - ((cols - 1) * colSpacing) / 2;
+
+            for (let i = 0; i < count; i++) {
+                const col = Math.floor(i / perCol);
+                const row = i % perCol;
+                const x = startX + col * colSpacing;
+
+                if (unitType === 'counter') {
+                    // 紅色／黃色塑膠花片（扁圓餅堆疊）
+                    const h = 7;
+                    const y = panY - (row + 1) * (h + 1.5);
+                    const fillCol = i % 2 === 0 ? '#f43f5e' : '#fb7185';
+                    s += `<rect x="${x - 10}" y="${y}" width="20" height="${h}" rx="3.5" fill="${fillCol}" stroke="#881337" stroke-width="1.3" />`;
+                    if (showVisualHint) {
+                        s += `<text x="${x + (col === 0 ? -16 : 16)}" y="${y + 6}" text-anchor="middle" font-size="9" font-weight="900" fill="#be123c" font-family="'Roboto Mono', sans-serif">${i + 1}</text>`;
+                    }
+                } else if (unitType === 'cube') {
+                    // 白色小積木（方塊堆疊）
+                    const size = 11;
+                    const y = panY - (row + 1) * (size + 1);
+                    s += `<rect x="${x - size / 2}" y="${y}" width="${size}" height="${size}" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.5" />`;
+                    if (showVisualHint) {
+                        s += `<text x="${x}" y="${y + 8.5}" text-anchor="middle" font-size="8" font-weight="900" fill="#0f172a" font-family="'Roboto Mono', sans-serif">${i + 1}</text>`;
+                    }
+                } else {
+                    // 10 元硬幣（金色圓幣堆疊）
+                    const h = 7;
+                    const y = panY - (row + 1) * (h + 1.5);
+                    s += `<rect x="${x - 10}" y="${y}" width="20" height="${h}" rx="3.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.3" />`;
+                    if (showVisualHint) {
+                        s += `<text x="${x + (col === 0 ? -16 : 16)}" y="${y + 6}" text-anchor="middle" font-size="9" font-weight="900" fill="#92400e" font-family="'Roboto Mono', sans-serif">${i + 1}</text>`;
+                    }
+                }
+            }
+            return s;
+        }
+
+        /**
+         * 根據題型渲染整體 SVG 畫面
+         */
+        function renderScaleSVG(q) {
+            const svg = document.getElementById('scale-svg');
+            if (!svg) return;
+
+            let parts = [];
+
+            if (q.mode === 'direct') {
+                // 單一大型天平（直接比較）
+                const renderItem = (item, isLeft) => (px, py) => {
+                    let itemSvg = `
+                        <text x="${px.toFixed(1)}" y="${(py - 12).toFixed(1)}" text-anchor="middle" font-size="36">${item.icon}</text>
+                        <rect x="${(px - 36).toFixed(1)}" y="${(py + 15).toFixed(1)}" width="72" height="22" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                        <text x="${px.toFixed(1)}" y="${(py + 30).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">${item.name}</text>
+                    `;
+
+                    if (showVisualHint && q.tiltAngle !== 0) {
+                        const isDown = (isLeft && q.tiltAngle < 0) || (!isLeft && q.tiltAngle > 0);
+                        const badgeText = isDown ? '⬇ 較重（往下沉）' : '⬆ 較輕（往上翹）';
+                        const badgeBg = isDown ? '#ffe4e6' : '#e0f2fe';
+                        const badgeStroke = isDown ? '#f43f5e' : '#0284c7';
+                        const badgeColor = isDown ? '#be123c' : '#0369a1';
+                        const badgeY = py - 54;
+
+                        itemSvg += `
+                            <rect x="${(px - 56).toFixed(1)}" y="${badgeY.toFixed(1)}" width="112" height="22" rx="7" fill="${badgeBg}" stroke="${badgeStroke}" stroke-width="1.4" />
+                            <text x="${px.toFixed(1)}" y="${(badgeY + 15).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="900" fill="${badgeColor}">${badgeText}</text>
+                        `;
+                    } else if (showVisualHint && q.tiltAngle === 0) {
+                        itemSvg += `
+                            <rect x="${(px - 44).toFixed(1)}" y="${(py - 54).toFixed(1)}" width="88" height="22" rx="7" fill="#d1fae5" stroke="#10b981" stroke-width="1.4" />
+                            <text x="${px.toFixed(1)}" y="${(py - 39).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="900" fill="#065f46">＝ 兩邊一樣平</text>
+                        `;
+                    }
+                    return itemSvg;
+                };
+
+                parts.push(drawBalanceScaleSVG({
+                    cx: 240,
+                    baseY: 185,
+                    armHalfLen: 120,
+                    tiltAngle: q.tiltAngle,
+                    leftRender: renderItem(q.leftItem, true),
+                    rightRender: renderItem(q.rightItem, false),
+                    title: ''
+                }));
+            } else if (q.mode === 'indirect') {
+                // 並排兩個天平（間接比較）
+                const makeMiniItem = (item) => (px, py) => `
+                    <text x="${px.toFixed(1)}" y="${(py - 10).toFixed(1)}" text-anchor="middle" font-size="28">${item.icon}</text>
+                    <rect x="${(px - 30).toFixed(1)}" y="${(py + 13).toFixed(1)}" width="60" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                    <text x="${px.toFixed(1)}" y="${(py + 27).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${item.name}</text>
+                `;
+
+                parts.push(drawBalanceScaleSVG({
+                    cx: 120,
+                    baseY: 182,
+                    armHalfLen: 66,
+                    tiltAngle: q.scale1.tiltAngle,
+                    leftRender: makeMiniItem(q.scale1.left),
+                    rightRender: makeMiniItem(q.scale1.right),
+                    title: '天平一'
+                }));
+
+                parts.push(`<line x1="240" y1="20" x2="240" y2="210" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5 5" />`);
+
+                parts.push(drawBalanceScaleSVG({
+                    cx: 360,
+                    baseY: 182,
+                    armHalfLen: 66,
+                    tiltAngle: q.scale2.tiltAngle,
+                    leftRender: makeMiniItem(q.scale2.left),
+                    rightRender: makeMiniItem(q.scale2.right),
+                    title: '天平二'
+                }));
+
+                if (showVisualHint) {
+                    parts.push(`
+                        <rect x="115" y="196" width="250" height="26" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                        <text x="240" y="213" text-anchor="middle" font-size="12.5" font-weight="900" fill="#92400e">
+                            💡 大小關係串接：${q.relationChain}
+                        </text>
+                    `);
+                }
+            } else if (q.mode === 'unit') {
+                // 並排兩個水平平衡的天平（個別單位比較）
+                const buildUnitScale = (cx, item, titleText) => {
+                    return drawBalanceScaleSVG({
+                        cx,
+                        baseY: 185,
+                        armHalfLen: 68,
+                        tiltAngle: 0, // 保持水平平衡
+                        leftRender: (px, py) => `
+                            <text x="${px.toFixed(1)}" y="${(py - 10).toFixed(1)}" text-anchor="middle" font-size="28">${item.icon}</text>
+                            <rect x="${(px - 32).toFixed(1)}" y="${(py + 13).toFixed(1)}" width="64" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+                            <text x="${px.toFixed(1)}" y="${(py + 27).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">${item.name}</text>
+                        `,
+                        rightRender: (px, py) => `
+                            ${drawUnitStack(px, py, item.count, q.unitType)}
+                            <rect x="${(px - 34).toFixed(1)}" y="${(py + 13).toFixed(1)}" width="68" height="20" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3" />
+                            <text x="${px.toFixed(1)}" y="${(py + 27).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">${q.unitName}</text>
+                        `,
+                        title: titleText
+                    });
+                };
+
+                parts.push(buildUnitScale(120, q.itemA, `${q.itemA.name}測量`));
+                parts.push(`<line x1="240" y1="20" x2="240" y2="215" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5 5" />`);
+                parts.push(buildUnitScale(360, q.itemB, `${q.itemB.name}測量`));
+            }
+
+            svg.innerHTML = parts.join('');
+        }
+
+        /**
+         * 切換顯示／隱藏「重量比較小提示」
+         */
+        function toggleVisualHint() {
+            showVisualHint = !showVisualHint;
+            const btnText = document.getElementById('hint-btn-text');
+            if (btnText) {
+                btnText.textContent = showVisualHint ? '隱藏重量比較小提示' : '顯示重量比較小提示';
+            }
+            renderScaleSVG(currentQuestion);
+        }
+
+        /**
+         * 載入指定題號的題目
+         */
+        function loadQuestion(index) {
+            currentIndex = index;
+            isCurrentSolved = false;
+            selectedOption = '';
+            selectedMax = '';
+            selectedMin = '';
+            selectedLarger = '';
+
+            const progressBadge = document.getElementById('progress-badge');
+            const numBadge = document.getElementById('question-number-badge');
+            const catBadge = document.getElementById('category-badge');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            if (index < presetQuestions.length) {
+                currentQuestion = Object.assign({}, presetQuestions[index]);
+                if (progressBadge) {
+                    progressBadge.textContent = `基礎範例：第 ${index + 1} 題 / 共 ${presetQuestions.length} 題`;
+                }
+            } else {
+                currentQuestion = generateRandomQuestion(index);
+                if (progressBadge) {
+                    progressBadge.textContent = `隨機挑戰：第 ${index + 1} 題（已答對 ${solvedCount} 題）`;
+                }
+            }
+
+            if (numBadge) {
+                numBadge.textContent = `(${currentQuestion.labelNo})`;
+            }
+
+            if (catBadge) {
+                catBadge.textContent = currentQuestion.category;
+                if (currentQuestion.category === '直接比較') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-orange-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '間接比較') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-2xs';
+                } else {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-teal-600 text-white shadow-2xs';
+                }
+            }
+
+            renderScaleSVG(currentQuestion);
+            renderQuestionArea(currentQuestion);
+
+            if (feedbackBox) {
+                feedbackBox.innerHTML = `<p class="text-slate-400 text-sm text-center">請選擇或填寫答案後，按 Enter 鍵或點擊下方「對答案」按鈕</p>`;
+            }
+        }
+
+        /**
+         * 渲染各題型的作答互動介面
+         */
+        function renderQuestionArea(q) {
+            const area = document.getElementById('question-content-area');
+            if (!area) return;
+
+            const inputClass = 'ans-input math-font text-center text-xl sm:text-2xl font-extrabold text-orange-900 bg-orange-50/70 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-orange-600 focus:ring-4 focus:ring-orange-500/20 focus:bg-white transition-all py-1.5 px-2.5 w-20 sm:w-24';
+
+            let html = '';
+
+            if (q.mode === 'direct') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-orange-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                        ${q.options.map(opt => `
+                            <button type="button" data-opt="${opt}" onclick="selectSingleOption('${opt}')"
+                                class="choice-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-slate-50 text-slate-800 hover:border-orange-500 hover:bg-orange-50 active:scale-95 transition-all cursor-pointer min-w-[6.5rem]">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.mode === 'indirect') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-orange-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="w-full max-w-lg bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <span class="text-sm sm:text-base font-extrabold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg">重量最重：</span>
+                            ${q.choices.map(c => `
+                                <button type="button" data-max="${c}" onclick="selectMaxChoice('${c}')"
+                                    class="max-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border-2 border-slate-300 bg-white text-slate-800 hover:border-rose-400 active:scale-95 transition-all cursor-pointer">
+                                    ${c}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <span class="text-sm sm:text-base font-extrabold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">重量最輕：</span>
+                            ${q.choices.map(c => `
+                                <button type="button" data-min="${c}" onclick="selectMinChoice('${c}')"
+                                    class="min-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border-2 border-slate-300 bg-white text-slate-800 hover:border-sky-400 active:scale-95 transition-all cursor-pointer">
+                                    ${c}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (q.mode === 'unit') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-orange-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-base sm:text-xl leading-loose text-center space-y-3">
+                        <div>
+                            <span class="font-extrabold text-orange-800">${q.itemA.name}</span> 和
+                            <input type="text" id="ans-0" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="${q.itemA.name}個數"
+                                class="${inputClass} inline-block mx-1 align-middle" />
+                            個${q.unitName}一樣重，
+                            <span class="font-extrabold text-teal-800">${q.itemB.name}</span> 和
+                            <input type="text" id="ans-1" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="${q.itemB.name}個數"
+                                class="${inputClass} inline-block mx-1 align-middle" />
+                            個${q.unitName}一樣重，
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            ${[q.itemA.name, q.itemB.name].map(name => `
+                                <button type="button" data-larger="${name}" onclick="selectLargerChoice('${name}')"
+                                    class="larger-btn px-4 py-1.5 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-white text-slate-800 hover:border-orange-500 active:scale-95 transition-all cursor-pointer">
+                                    ${name}
+                                </button>
+                            `).join('')}
+                            <span>比較重，相差</span>
+                            <input type="text" id="ans-2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="相差幾個"
+                                class="${inputClass} inline-block mx-1 align-middle" />
+                            <span>個${q.unitName}。</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            area.innerHTML = html;
+
+            // 綁定輸入框數字過濾與鍵盤操作
+            const inputs = Array.from(area.querySelectorAll('.ans-input'));
+            inputs.forEach((inp, idx) => {
+                inp.addEventListener('input', () => {
+                    inp.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'border-amber-400', 'bg-amber-50', 'border-emerald-500', 'bg-emerald-50');
+                    inp.classList.add('border-slate-300', 'bg-orange-50/70', 'text-orange-900');
+                    inp.value = inp.value.replace(/[^0-9]/g, '');
+                });
+                inp.addEventListener('focus', () => inp.select());
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (idx < inputs.length - 1 && inputs[idx + 1].value.trim() === '') {
+                            inputs[idx + 1].focus();
+                        } else if (isCurrentSolved) {
+                            nextQuestion();
+                        } else {
+                            checkAnswer();
+                        }
+                    }
+                });
+            });
+
+            if (inputs[0]) {
+                inputs[0].focus();
+            }
+        }
+
+        /* ================= 選項點選互動 ================= */
+
+        function selectSingleOption(opt) {
+            selectedOption = opt;
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                if (btn.dataset.opt === opt) {
+                    btn.className = 'choice-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-orange-600 bg-orange-600 text-white shadow-sm scale-105 transition-all cursor-pointer min-w-[6.5rem]';
+                } else {
+                    btn.className = 'choice-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-slate-50 text-slate-800 hover:border-orange-500 hover:bg-orange-50 active:scale-95 transition-all cursor-pointer min-w-[6.5rem]';
+                }
+            });
+        }
+
+        function selectMaxChoice(val) {
+            selectedMax = val;
+            document.querySelectorAll('.max-btn').forEach(btn => {
+                if (btn.dataset.max === val) {
+                    btn.className = 'max-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold border-2 border-rose-600 bg-rose-600 text-white shadow-2xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'max-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border-2 border-slate-300 bg-white text-slate-800 hover:border-rose-400 active:scale-95 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        function selectMinChoice(val) {
+            selectedMin = val;
+            document.querySelectorAll('.min-btn').forEach(btn => {
+                if (btn.dataset.min === val) {
+                    btn.className = 'min-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold border-2 border-sky-600 bg-sky-600 text-white shadow-2xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'min-btn px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold border-2 border-slate-300 bg-white text-slate-800 hover:border-sky-400 active:scale-95 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        function selectLargerChoice(val) {
+            selectedLarger = val;
+            document.querySelectorAll('.larger-btn').forEach(btn => {
+                if (btn.dataset.larger === val) {
+                    btn.className = 'larger-btn px-4 py-1.5 rounded-xl text-base sm:text-lg font-extrabold border-2 border-orange-600 bg-orange-600 text-white shadow-2xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'larger-btn px-4 py-1.5 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-white text-slate-800 hover:border-orange-500 active:scale-95 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        /**
+         * 對答案邏輯
+         */
+        function checkAnswer() {
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!feedbackBox) return;
+
+            const q = currentQuestion;
+            let isCorrect = false;
+            let userAnswerDisplay = '';
+            let correctAnswerDisplay = '';
+            let customWrongHint = '';
+
+            if (q.mode === 'direct') {
+                if (!selectedOption) {
+                    showWarning('⚠️ 請先點選一個答案按鈕再按「對答案」喔！');
+                    return;
+                }
+                isCorrect = selectedOption === q.correctOption;
+                userAnswerDisplay = selectedOption;
+                correctAnswerDisplay = q.correctOption;
+
+                if (!isCorrect) {
+                    if (q.tiltAngle === 0) {
+                        customWrongHint = '觀察天平兩端是「平平的」還是「斜斜的」？一樣平代表一樣重喔！';
+                    } else if (q.askTarget === 'lighter') {
+                        customWrongHint = '題目問的是哪一個「比較輕」喔！天平往上翹（較高）的那一邊比較輕。';
+                    } else {
+                        customWrongHint = '觀察天平傾斜的方向，往下沉（較低）的那一邊比較重喔！';
+                    }
+                }
+            } else if (q.mode === 'indirect') {
+                if (!selectedMax || !selectedMin) {
+                    showWarning('⚠️ 請分別點選「重量最重」和「重量最輕」的物品喔！');
+                    return;
+                }
+                isCorrect = (selectedMax === q.correctMax) && (selectedMin === q.correctMin);
+                userAnswerDisplay = `最重：${selectedMax} / 最輕：${selectedMin}`;
+                correctAnswerDisplay = `最重：${q.correctMax} / 最輕：${q.correctMin}`;
+
+                if (!isCorrect) {
+                    customWrongHint = '先看天平一誰往下沉（較重），再看天平二誰往下沉，就能排出來誰最重、誰最輕囉！';
+                }
+            } else if (q.mode === 'unit') {
+                const inp0 = document.getElementById('ans-0');
+                const inp1 = document.getElementById('ans-1');
+                const inp2 = document.getElementById('ans-2');
+
+                if (!inp0 || !inp1 || !inp2 || inp0.value.trim() === '' || inp1.value.trim() === '' || inp2.value.trim() === '' || !selectedLarger) {
+                    showWarning(`⚠️ 請把兩個${q.unitName}數量、較重的物品和相差個數都填寫完成喔！`);
+                    return;
+                }
+
+                const val0 = Number(inp0.value.trim());
+                const val1 = Number(inp1.value.trim());
+                const val2 = Number(inp2.value.trim());
+
+                const ok0 = val0 === q.itemA.count;
+                const ok1 = val1 === q.itemB.count;
+                const ok2 = val2 === q.correctDiff;
+                const okChoice = selectedLarger === q.correctLarger;
+
+                markInputResult(inp0, ok0);
+                markInputResult(inp1, ok1);
+                markInputResult(inp2, ok2);
+
+                isCorrect = ok0 && ok1 && ok2 && okChoice;
+                userAnswerDisplay = `${q.itemA.name} ${val0} 個、${q.itemB.name} ${val1} 個（${selectedLarger}較重，差 ${val2} 個）`;
+                correctAnswerDisplay = `${q.itemA.name} ${q.itemA.count} 個、${q.itemB.name} ${q.itemB.count} 個（${q.correctLarger}較重，差 ${q.correctDiff} 個）`;
+
+                if (!isCorrect) {
+                    if (!ok0 || !ok1) {
+                        customWrongHint = `再數數看右邊秤盤上有幾個${q.unitName}（可以點右上角「顯示重量比較小提示」幫忙標出編號 1、2、3...）！`;
+                    } else if (!okChoice) {
+                        customWrongHint = `用到的${q.unitName}數量越多，代表物品越重喔！`;
+                    } else {
+                        customWrongHint = `相差個數是用大的數量減去小的數量（${Math.max(q.itemA.count, q.itemB.count)} − ${Math.min(q.itemA.count, q.itemB.count)}）喔！`;
+                    }
+                }
+            }
+
+            // 寫入作答紀錄
+            addAttemptRecord({
+                category: q.category,
+                questionText: `(${q.labelNo}) ${q.questionText}`,
+                userAnswer: userAnswerDisplay,
+                correctAnswer: correctAnswerDisplay,
+                isCorrect
+            });
+
+            void feedbackBox.offsetWidth;
+
+            if (isCorrect) {
+                isCurrentSolved = true;
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 text-center font-bold text-sm sm:text-base shadow-2xs animate-pop">
+                        ✅ 答對了！${q.explanation}
+                    </div>
+                `;
+                if (!q.solved) {
+                    q.solved = true;
+                    solvedCount++;
+                    if (currentIndex >= presetQuestions.length) {
+                        const badge = document.getElementById('progress-badge');
+                        if (badge) {
+                            badge.textContent = `隨機挑戰：第 ${currentIndex + 1} 題（已答對 ${solvedCount} 題）`;
+                        }
+                    }
+                }
+            } else {
+                isCurrentSolved = false;
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-center font-medium text-sm sm:text-base animate-shake">
+                        ❌ 再想一想喔！${customWrongHint}
+                    </div>
+                `;
+            }
+        }
+
+        function showWarning(msg) {
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!feedbackBox) return;
+            feedbackBox.innerHTML = `
+                <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-center font-medium text-sm sm:text-base">
+                    ${msg}
+                </div>
+            `;
+        }
+
+        function markInputResult(inp, ok) {
+            inp.classList.remove('border-slate-300', 'bg-orange-50/70', 'text-orange-900', 'border-red-500', 'bg-red-50', 'text-red-700', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+            if (ok) {
+                inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+            } else {
+                inp.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+            }
+        }
+
+        function nextQuestion() {
+            loadQuestion(currentIndex + 1);
+        }
+
+        /* ================= 作答紀錄與學習統計管理 ================= */
+
+        function loadHistoryFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        attemptHistory = parsed;
+                    }
+                }
+            } catch (e) {
+                attemptHistory = [];
+            }
+            renderHistory();
+        }
+
+        function saveHistoryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(attemptHistory));
+            } catch (e) {
+                // 忽略儲存限制
+            }
+        }
+
+        function addAttemptRecord({ category, questionText, userAnswer, correctAnswer, isCorrect }) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+            attemptHistory.push({
+                seq: attemptHistory.length + 1,
+                category,
+                questionText,
+                userAnswer,
+                correctAnswer,
+                isCorrect,
+                timestamp: timeStr
+            });
+
+            saveHistoryToStorage();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const total = attemptHistory.length;
+            const correctTotal = attemptHistory.filter(r => r.isCorrect).length;
+            const accuracy = total === 0 ? 0 : Math.round((correctTotal / total) * 100);
+
+            const elTotal = document.getElementById('stat-total');
+            const elCorrect = document.getElementById('stat-correct');
+            const elAccuracy = document.getElementById('stat-accuracy');
+
+            if (elTotal) elTotal.textContent = total;
+            if (elCorrect) elCorrect.textContent = correctTotal;
+            if (elAccuracy) elAccuracy.textContent = `${accuracy}%`;
+
+            const tbody = document.getElementById('history-table-body');
+            if (!tbody) return;
+
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
+                            尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const reversed = [...attemptHistory].reverse();
+            tbody.innerHTML = reversed.map(rec => {
+                const badgeStyle = rec.category === '直接比較'
+                    ? 'bg-orange-50 text-orange-800 border-orange-200'
+                    : (rec.category === '間接比較'
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-teal-50 text-teal-800 border-teal-200');
+
+                const statusBadge = rec.isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ 答對</span>`
+                    : `<div class="flex flex-col items-center gap-0.5">
+                           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">✗ 答錯</span>
+                           <span class="text-[11px] text-slate-500">正解：<strong class="text-slate-700">${rec.correctAnswer}</strong></span>
+                       </div>`;
+
+                const userStyle = rec.isCorrect ? 'text-emerald-700' : 'text-red-600';
+
+                return `
+                    <tr class="hover:bg-orange-50/30 transition-colors">
+                        <td class="py-2.5 px-3 sm:px-4 text-center math-font font-bold text-slate-500">
+                            #${rec.seq}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4">
+                            <span class="inline-block px-2 py-0.5 rounded border text-xs font-bold ${badgeStyle}">${rec.category}</span>
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-medium text-slate-800">
+                            ${rec.questionText}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-extrabold ${userStyle}">
+                            ${rec.userAnswer}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 text-center">
+                            ${statusBadge}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 math-font text-slate-500 text-xs">
+                            ${rec.timestamp}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function requestClearHistory() {
+            const btn = document.getElementById('btn-clear-history');
+            if (!btn || attemptHistory.length === 0) return;
+
+            if (btn.dataset.confirming === 'true') {
+                attemptHistory = [];
+                saveHistoryToStorage();
+                renderHistory();
+                btn.dataset.confirming = 'false';
+                btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                if (confirmClearTimeout) clearTimeout(confirmClearTimeout);
+            } else {
+                btn.dataset.confirming = 'true';
+                btn.innerHTML = `<span>⚠️</span><span>確定清除？</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-red-600 border border-red-600 hover:bg-red-700 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                confirmClearTimeout = setTimeout(() => {
+                    btn.dataset.confirming = 'false';
+                    btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                }, 3500);
+            }
+        }
+
+        function exportCSV() {
+            if (attemptHistory.length === 0) {
+                showWarning('ℹ️ 目前沒有作答紀錄可以匯出喔！');
+                return;
+            }
+
+            const headers = ['作答序號', '題型分類', '題目內容', '你的答案', '正確答案', '結果', '作答時間'];
+            const rows = attemptHistory.map(r => [
+                r.seq,
+                `"${r.category}"`,
+                `"${r.questionText}"`,
+                `"${r.userAnswer}"`,
+                `"${r.correctAnswer}"`,
+                r.isCorrect ? '答對' : '答錯',
+                r.timestamp
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `第七單元公斤與公克_重量比較作答紀錄_${dateTag}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        /* ================= 初始化啟動 ================= */
+        let isInitialized = false;
+        function init() {
+            if (isInitialized) return;
+            isInitialized = true;
+            loadHistoryFromStorage();
+            loadQuestion(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
