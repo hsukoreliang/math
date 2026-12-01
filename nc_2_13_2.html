@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基本學習內容：NC-2-13-2 認識整點至整點間經過多少時間</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fffbeb;
+            color: #1e293b;
+        }
+        .math-font {
+            font-family: 'Roboto Mono', 'Noto Sans TC', monospace;
+        }
+        /* 隱藏數字輸入框上下箭頭 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* 錯誤晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* 答對彈跳動畫 */
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+        /* 可點擊鐘面數字 hover 效果 */
+        .clock-num-btn {
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .clock-num-btn:hover circle.num-halo {
+            fill: #fef3c7;
+            stroke: #f59e0b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-6">
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-2xl space-y-5">
+
+        <!-- 1. 學習重點提示橫幅 (溫暖琥珀橘色系國小數學學習單風格) -->
+        <header class="bg-white border border-amber-300 border-l-[6px] border-l-amber-500 rounded-r-xl rounded-l-sm shadow-sm p-4 sm:p-5">
+            <h1 class="text-base sm:text-lg font-bold text-amber-800 leading-snug mb-2.5">
+                基本學習內容：NC-2-13-2 認識整點至整點間經過多少時間（對應課綱 N-2-13）。
+            </h1>
+            <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5">
+                <p class="font-bold text-slate-900">重點提醒：</p>
+                <ul class="space-y-1.5 pl-1">
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">時針走 1 大格</span>
+                        <span>鐘面上「綠色短針（時針）」順時針走 <strong class="text-amber-800">1 大格</strong>，就代表經過了 <strong class="text-amber-800">1 小時</strong>！</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">跨中午 12 時</span>
+                        <span>從上午經過中午 12 時到下午時，可以先數「<strong class="text-slate-900">到 12 時有幾小時</strong>」，再往後數「<strong class="text-slate-900">從 12 時到結束時刻有幾小時</strong>」，合起來就是經過的時間！</span>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- 小節標題與進度指示 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-amber-500 rounded-full inline-block"></span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+                    整點到整點經過幾小時
+                </h2>
+            </div>
+            <span id="progress-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                基礎範例：第 1 題 / 共 6 題
+            </span>
+        </div>
+
+        <!-- 2. 單題互動卡片 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-md overflow-hidden">
+
+            <!-- 頂部題型標籤與視覺提示開關 -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-slate-200 py-3.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="question-number-badge" class="math-font text-sm sm:text-base font-extrabold text-amber-900 bg-white px-2.5 py-0.5 rounded-md border border-amber-300">
+                        (1)
+                    </span>
+                    <span id="category-badge" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-2xs">
+                        同為上午／下午
+                    </span>
+                </div>
+
+                <!-- 顯示時針走過大格提示開關 -->
+                <button type="button" id="btn-toggle-hint" onclick="toggleSectorHint()"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-900 bg-white border border-amber-300 hover:bg-amber-50 active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <span>🧭</span>
+                    <span id="hint-btn-text">顯示時針走過大格提示</span>
+                </button>
+            </div>
+
+            <!-- 題目作答主區域 -->
+            <div class="p-4 sm:p-7 flex flex-col items-center justify-center bg-white">
+
+                <!-- 互動操作引導小列 -->
+                <div class="w-full max-w-xl bg-amber-50/80 border border-amber-200 rounded-xl px-3.5 py-2 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
+                    <span>👆 <strong>動手點數小活動：</strong>點擊右邊鐘面的數字，可一格一格幫時針點數經過幾小時！</span>
+                    <button type="button" onclick="resetManualCount()"
+                        class="px-2 py-0.5 rounded bg-white border border-amber-300 hover:bg-amber-100 font-bold text-amber-800 cursor-pointer shrink-0">
+                        清除點數 (<span id="manual-count-badge" class="math-font">0</span>)
+                    </button>
+                </div>
+
+                <!-- 並排雙鐘面容器 (開始時刻 vs 結束時刻) -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-2 mb-5">
+                    
+                    <!-- 左側：開始時刻鐘面卡片 -->
+                    <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-3 flex flex-col items-center">
+                        <div class="flex items-center gap-1.5 mb-1.5">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">開始時刻</span>
+                            <span id="start-time-label" class="text-sm sm:text-base font-extrabold text-slate-800">上午 8 時</span>
+                        </div>
+                        <div class="w-44 sm:w-48 aspect-square">
+                            <svg id="svg-start-clock" viewBox="-135 -135 270 270" class="w-full h-full select-none" aria-label="開始時刻鐘面"></svg>
+                        </div>
+                    </div>
+
+                    <!-- 中間經過箭頭 -->
+                    <div class="flex sm:flex-col items-center justify-center py-1 px-1 text-amber-600 select-none">
+                        <span class="text-xs font-extrabold bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full whitespace-nowrap mb-0 sm:mb-1 mr-1.5 sm:mr-0">經過時間</span>
+                        <span class="text-2xl font-black hidden sm:inline">➔</span>
+                        <span class="text-xl font-black sm:hidden">⬇</span>
+                    </div>
+
+                    <!-- 右側：結束時刻鐘面卡片 (含扇形大格提示與互動點擊點數) -->
+                    <div class="bg-slate-50/80 border border-slate-200 rounded-2xl p-3 flex flex-col items-center">
+                        <div class="flex items-center gap-1.5 mb-1.5">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">結束時刻</span>
+                            <span id="end-time-label" class="text-sm sm:text-base font-extrabold text-slate-800">上午 11 時</span>
+                        </div>
+                        <div class="w-44 sm:w-48 aspect-square">
+                            <svg id="svg-end-clock" viewBox="-135 -135 270 270" class="w-full h-full select-none" aria-label="結束時刻鐘面"></svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 題目文字與輸入方塊容器 -->
+                <div id="question-content-area" class="w-full flex flex-col items-center justify-center gap-3 text-base sm:text-xl font-bold text-slate-800">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+
+                <!-- 即時回饋訊息顯示區 -->
+                <div id="feedback-box" class="w-full max-w-lg mt-5 min-h-[3.75rem] flex items-center justify-center">
+                    <p class="text-slate-400 text-sm text-center">
+                        請填寫數字後按 Enter 鍵，或點擊下方「對答案」按鈕
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 最下方按鈕區：對答案、下一題 -->
+        <footer class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button type="button" id="btn-check" onclick="checkAnswer()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-amber-600 hover:bg-amber-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>✔</span>
+                <span>對答案</span>
+            </button>
+
+            <button type="button" id="btn-next" onclick="nextQuestion()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-amber-950 bg-amber-100 border-2 border-amber-300 hover:bg-amber-200 active:scale-95 transition-all text-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>下一題</span>
+                <span>➔</span>
+            </button>
+        </footer>
+
+        <!-- 4. 作答紀錄與統計區 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-sm overflow-hidden mt-6">
+            <!-- 紀錄標題與操作按鈕列 -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📋</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800">作答紀錄</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportCSV()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-900 bg-white border border-amber-300 hover:bg-amber-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>📥</span>
+                        <span>匯出紀錄 (CSV)</span>
+                    </button>
+                    <button type="button" id="btn-clear-history" onclick="requestClearHistory()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>🗑️</span>
+                        <span>清除紀錄</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 統計數據卡片列 -->
+            <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50/70 border-b border-slate-200 py-3 px-2 text-center">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">總作答次數</div>
+                    <div id="stat-total" class="math-font text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對次數</div>
+                    <div id="stat-correct" class="math-font text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對率</div>
+                    <div id="stat-accuracy" class="math-font text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5">0%</div>
+                </div>
+            </div>
+
+            <!-- 作答紀錄表格 -->
+            <div class="overflow-x-auto max-h-80 overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-14">次數</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題型</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題目</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">你的答案</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center">結果</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td colspan="5" class="py-8 text-center text-slate-400 text-sm">
+                                尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 基礎典型例題庫（6 題，完整涵蓋 NC-2-13-2 整點至整點經過時間與時間加減前置經驗）：
+         * (1) 同為上午：上午 8 時到上午 11 時 -> 經過 3 小時
+         * (2) 同為下午：下午 2 時到下午 6 時 -> 經過 4 小時
+         * (3) 跨中午 12 點：上午 10 時到下午 1 時 -> 經過 3 小時（分段引導：10→12 為 2 小時，12→1 為 1 小時）
+         * (4) 跨中午 12 點：上午 9 時到下午 2 時 -> 經過 5 小時（分段引導：9→12 為 3 小時，12→2 為 2 小時）
+         * (5) 推算結束時刻（時間加法前置經驗）：上午 7 時開始上課，經過 3 小時後是上午幾時 -> 上午 10 時
+         * (6) 生活情境＋跨中午 12 點：校外教學從上午 11 時出發，到下午 3 時回到學校 -> 經過 4 小時
+         */
+        const presetQuestions = [
+            {
+                mode: 'find_elapsed',
+                category: '同為上午／下午',
+                labelNo: 1,
+                startPeriod: '上午',
+                startHour: 8,
+                endPeriod: '上午',
+                endHour: 11,
+                elapsedHours: 3,
+                crossNoon: false,
+                storyPrompt: '從上午 8 時到上午 11 時，經過了幾小時？',
+                inputPrefix: '一共經過了',
+                inputSuffix: '小時',
+                answer: 3,
+                answerDisplay: '3 小時',
+                hintExplanation: '從 8 時順時針走到 11 時，時針走了 3 大格（11 − 8 = 3），所以經過了 3 小時！'
+            },
+            {
+                mode: 'find_elapsed',
+                category: '同為上午／下午',
+                labelNo: 2,
+                startPeriod: '下午',
+                startHour: 2,
+                endPeriod: '下午',
+                endHour: 6,
+                elapsedHours: 4,
+                crossNoon: false,
+                storyPrompt: '從下午 2 時到下午 6 時，經過了幾小時？',
+                inputPrefix: '一共經過了',
+                inputSuffix: '小時',
+                answer: 4,
+                answerDisplay: '4 小時',
+                hintExplanation: '從 2 時順時針走到 6 時，時針走了 4 大格（6 − 2 = 4），所以經過了 4 小時！'
+            },
+            {
+                mode: 'find_elapsed',
+                category: '跨中午 12 時情境',
+                labelNo: 3,
+                startPeriod: '上午',
+                startHour: 10,
+                endPeriod: '下午',
+                endHour: 1,
+                elapsedHours: 3,
+                crossNoon: true,
+                storyPrompt: '從上午 10 時到下午 1 時，經過了幾小時？',
+                inputPrefix: '一共經過了',
+                inputSuffix: '小時',
+                answer: 3,
+                answerDisplay: '3 小時',
+                hintExplanation: '先從上午 10 時數到中午 12 時（2 小時），再從 12 時數到下午 1 時（1 小時），2 + 1 = 3 小時！'
+            },
+            {
+                mode: 'find_elapsed',
+                category: '跨中午 12 時情境',
+                labelNo: 4,
+                startPeriod: '上午',
+                startHour: 9,
+                endPeriod: '下午',
+                endHour: 2,
+                elapsedHours: 5,
+                crossNoon: true,
+                storyPrompt: '從上午 9 時到下午 2 時，經過了幾小時？',
+                inputPrefix: '一共經過了',
+                inputSuffix: '小時',
+                answer: 5,
+                answerDisplay: '5 小時',
+                hintExplanation: '先從上午 9 時數到中午 12 時（3 小時），再從 12 時數到下午 2 時（2 小時），3 + 2 = 5 小時！'
+            },
+            {
+                mode: 'find_end_hour',
+                category: '推算結束時刻',
+                labelNo: 5,
+                startPeriod: '上午',
+                startHour: 7,
+                endPeriod: '上午',
+                endHour: 10,
+                elapsedHours: 3,
+                crossNoon: false,
+                storyPrompt: '社團活動從上午 7 時開始，經過 3 小時後結束，結束時是上午幾時？',
+                inputPrefix: '結束時是上午',
+                inputSuffix: '時',
+                answer: 10,
+                answerDisplay: '上午 10 時',
+                hintExplanation: '時針從 7 開始順時針走 3 大格（7 + 3 = 10），所以結束時是上午 10 時！'
+            },
+            {
+                mode: 'find_elapsed',
+                category: '生活情境應用',
+                labelNo: 6,
+                startPeriod: '上午',
+                startHour: 11,
+                endPeriod: '下午',
+                endHour: 3,
+                elapsedHours: 4,
+                crossNoon: true,
+                storyPrompt: '二年級校外教學從上午 11 時出發，到下午 3 時回到學校，一共經過了幾小時？',
+                inputPrefix: '一共經過了',
+                inputSuffix: '小時',
+                answer: 4,
+                answerDisplay: '4 小時',
+                hintExplanation: '從上午 11 時到中午 12 時是 1 小時，從 12 時到下午 3 時是 3 小時，1 + 3 = 4 小時！'
+            }
+        ];
+
+        const STORAGE_KEY = 'nc_2_13_2_elapsed_hours_records_v1';
+
+        let currentIndex = 0;
+        let currentQuestion = Object.assign({}, presetQuestions[0]);
+        let solvedCount = 0;
+        let attemptHistory = [];
+        let showSectorHint = false;
+        let isCurrentSolved = false;
+        let confirmClearTimeout = null;
+
+        // 互動式手動點數狀態（儲存已點選的大格步數 0 ~ 11）
+        let manualClickedSteps = 0;
+
+        /**
+         * 第 7 題起隨機出題（輪流產生：同上午/下午、跨中午12點、推算結束時刻）
+         */
+        function generateRandomQuestion(index) {
+            const labelNo = index + 1;
+            const pattern = (index - presetQuestions.length) % 3;
+
+            const activities = ['看書', '畫畫', '大掃除', '運動會', '園遊會', '參觀博物館', '練習直笛'];
+            const activity = activities[Math.floor(Math.random() * activities.length)];
+
+            if (pattern === 0) {
+                // 類型 1：同為上午或同為下午（經過 2 ~ 6 小時，不跨 12 時）
+                const isMorning = Math.random() < 0.5;
+                const period = isMorning ? '上午' : '下午';
+                const startHour = isMorning ? randInt(6, 9) : randInt(1, 5);
+                const elapsed = randInt(2, 5);
+                const endHour = startHour + elapsed;
+
+                return {
+                    mode: 'find_elapsed',
+                    category: '同為上午／下午',
+                    labelNo,
+                    startPeriod: period,
+                    startHour,
+                    endPeriod: period,
+                    endHour,
+                    elapsedHours: elapsed,
+                    crossNoon: false,
+                    storyPrompt: `從${period} ${startHour} 時到${period} ${endHour} 時，經過了幾小時？`,
+                    inputPrefix: '一共經過了',
+                    inputSuffix: '小時',
+                    answer: elapsed,
+                    answerDisplay: `${elapsed} 小時`,
+                    hintExplanation: `從 ${startHour} 時順時針走到 ${endHour} 時，時針走了 ${elapsed} 大格（${endHour} − ${startHour} = ${elapsed}），所以是 ${elapsed} 小時！`
+                };
+            } else if (pattern === 1) {
+                // 類型 2：跨中午 12 時（上午 8~11 時 到 下午 1~4 時）
+                const startHour = randInt(8, 11);
+                const endHour = randInt(1, 4);
+                const toNoon = 12 - startHour;
+                const elapsed = toNoon + endHour;
+
+                return {
+                    mode: 'find_elapsed',
+                    category: '跨中午 12 時情境',
+                    labelNo,
+                    startPeriod: '上午',
+                    startHour,
+                    endPeriod: '下午',
+                    endHour,
+                    elapsedHours: elapsed,
+                    crossNoon: true,
+                    storyPrompt: `參加${activity}從上午 ${startHour} 時開始，到下午 ${endHour} 時結束，經過了幾小時？`,
+                    inputPrefix: '一共經過了',
+                    inputSuffix: '小時',
+                    answer: elapsed,
+                    answerDisplay: `${elapsed} 小時`,
+                    hintExplanation: `先從上午 ${startHour} 時數到中午 12 時（${toNoon} 小時），再從 12 時數到下午 ${endHour} 時（${endHour} 小時），${toNoon} + ${endHour} = ${elapsed} 小時！`
+                };
+            } else {
+                // 類型 3：已知開始時刻與經過時間，推算結束時刻（同為上午或下午）
+                const isMorning = Math.random() < 0.5;
+                const period = isMorning ? '上午' : '下午';
+                const startHour = isMorning ? randInt(7, 9) : randInt(1, 4);
+                const elapsed = randInt(2, 4);
+                const endHour = startHour + elapsed;
+
+                return {
+                    mode: 'find_end_hour',
+                    category: '推算結束時刻',
+                    labelNo,
+                    startPeriod: period,
+                    startHour,
+                    endPeriod: period,
+                    endHour,
+                    elapsedHours: elapsed,
+                    crossNoon: false,
+                    storyPrompt: `小華從${period} ${startHour} 時開始${activity}，經過 ${elapsed} 小時後結束，結束時是${period}幾時？`,
+                    inputPrefix: `結束時是${period}`,
+                    inputSuffix: '時',
+                    answer: endHour,
+                    answerDisplay: `${period} ${endHour} 時`,
+                    hintExplanation: `時針從 ${startHour} 順時針走 ${elapsed} 大格（${startHour} + ${elapsed} = ${endHour}），所以是${period} ${endHour} 時！`
+                };
+            }
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * 計算順時針從 startH 到 targetH 經過的大格數 (1 ~ 12)
+         */
+        function getClockwiseSteps(startH, targetH) {
+            const s = startH % 12;
+            const t = targetH % 12;
+            const diff = (t - s + 12) % 12;
+            return diff === 0 ? 12 : diff;
+        }
+
+        /**
+         * 產生 SVG 扇形路徑 (從 startHour 順時針掃過 steps 個大格)
+         */
+        function buildSectorPath(startHour, steps, radius) {
+            if (steps <= 0) return '';
+            const startDeg = (startHour % 12) * 30 - 90;
+            const sweepDeg = steps * 30;
+            const endDeg = startDeg + sweepDeg;
+
+            const startRad = startDeg * (Math.PI / 180);
+            const endRad = endDeg * (Math.PI / 180);
+
+            const x1 = (radius * Math.cos(startRad)).toFixed(2);
+            const y1 = (radius * Math.sin(startRad)).toFixed(2);
+            const x2 = (radius * Math.cos(endRad)).toFixed(2);
+            const y2 = (radius * Math.sin(endRad)).toFixed(2);
+
+            const largeArcFlag = sweepDeg > 180 ? 1 : 0;
+
+            return `M 0 0 L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
+        }
+
+        /**
+         * 繪製單一 SVG 鐘面
+         * @param {string} svgId - SVG 元素 ID
+         * @param {number} displayHour - 指針顯示的整點數字 (1~12)，若為 null 則隱藏時針（推算結束時刻未作答前）
+         * @param {boolean} isInteractiveEndClock - 是否為右側結束時刻鐘面（支援扇形提示與點擊數字點數）
+         */
+        function renderSingleClock(svgId, displayHour, isInteractiveEndClock) {
+            const svg = document.getElementById(svgId);
+            if (!svg) return;
+
+            const q = currentQuestion;
+            const parts = [];
+
+            // 1. 外框與鐘面底盤
+            parts.push(`<circle cx="0" cy="0" r="114" fill="#ffffff" stroke="#1e293b" stroke-width="4.5" />`);
+            parts.push(`<circle cx="0" cy="0" r="108" fill="none" stroke="#e2e8f0" stroke-width="1" />`);
+
+            // 2. 決定右側鐘面要畫的扇形與 +1、+2... 標記
+            // 優先顯示手動點擊的步數；若開啟「顯示時針走過大格提示」，則顯示標準答案的步數
+            let highlightSteps = 0;
+            let isHintMode = false;
+
+            if (isInteractiveEndClock) {
+                if (showSectorHint) {
+                    highlightSteps = q.elapsedHours;
+                    isHintMode = true;
+                } else if (manualClickedSteps > 0) {
+                    highlightSteps = manualClickedSteps;
+                }
+            }
+
+            if (isInteractiveEndClock && highlightSteps > 0) {
+                const sectorPath = buildSectorPath(q.startHour, highlightSteps, 106);
+                const fillCol = isHintMode ? '#f59e0b' : '#38bdf8';
+                parts.push(`<path d="${sectorPath}" fill="${fillCol}" fill-opacity="0.24" stroke="${fillCol}" stroke-width="1.5" stroke-dasharray="4 3" />`);
+
+                // 在每個走過的大格中間標註 +1, +2, +3...
+                for (let step = 1; step <= highlightSteps; step++) {
+                    const midDeg = ((q.startHour % 12) * 30 + (step - 0.5) * 30 - 90);
+                    const midRad = midDeg * (Math.PI / 180);
+                    const labelR = 54;
+                    const lx = (labelR * Math.cos(midRad)).toFixed(2);
+                    const ly = (labelR * Math.sin(midRad)).toFixed(2);
+
+                    parts.push(`
+                        <circle cx="${lx}" cy="${ly}" r="10" fill="${isHintMode ? '#d97706' : '#0284c7'}" />
+                        <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central"
+                            font-size="9.5" font-weight="800" fill="#ffffff"
+                            font-family="'Roboto Mono', sans-serif">+${step}</text>
+                    `);
+                }
+            }
+
+            // 3. 60 個小格刻度與 12 個大格粗刻度
+            for (let i = 0; i < 60; i++) {
+                const rad = (i * 6 - 90) * (Math.PI / 180);
+                const isHourMark = i % 5 === 0;
+                const outerR = 107;
+                const innerR = isHourMark ? 93 : 100;
+                const strokeW = isHourMark ? 3.2 : 1.2;
+                const strokeCol = isHourMark ? '#1e293b' : '#64748b';
+
+                const x1 = (innerR * Math.cos(rad)).toFixed(2);
+                const y1 = (innerR * Math.sin(rad)).toFixed(2);
+                const x2 = (outerR * Math.cos(rad)).toFixed(2);
+                const y2 = (outerR * Math.sin(rad)).toFixed(2);
+
+                parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-linecap="round" />`);
+            }
+
+            // 4. 1 ~ 12 數字環繞排列
+            const numRadius = 77;
+            for (let h = 1; h <= 12; h++) {
+                const rad = (h * 30 - 90) * (Math.PI / 180);
+                const x = (numRadius * Math.cos(rad)).toFixed(2);
+                const y = (numRadius * Math.sin(rad)).toFixed(2);
+
+                const isStartNum = isInteractiveEndClock && h === q.startHour;
+                const numColor = isStartNum ? '#059669' : '#0f172a';
+                const fontWeight = (h === 12 || h === 3 || h === 6 || h === 9 || isStartNum) ? '900' : '700';
+
+                if (isInteractiveEndClock) {
+                    // 右側鐘面數字可點擊進行點數
+                    parts.push(`
+                        <g class="clock-num-btn" onclick="handleClockNumberClick(${h})">
+                            <circle class="num-halo" cx="${x}" cy="${y}" r="13" fill="${isStartNum ? '#d1fae5' : 'transparent'}" stroke="${isStartNum ? '#10b981' : 'transparent'}" stroke-width="1.5" />
+                            <text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central"
+                                font-size="15.5" font-weight="${fontWeight}" fill="${numColor}"
+                                font-family="'Roboto Mono', 'Noto Sans TC', sans-serif">${h}</text>
+                        </g>
+                    `);
+                } else {
+                    parts.push(`
+                        <text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central"
+                            font-size="15.5" font-weight="${fontWeight}" fill="${numColor}"
+                            font-family="'Roboto Mono', 'Noto Sans TC', sans-serif">${h}</text>
+                    `);
+                }
+            }
+
+            // 5. 繪製指針（整點時刻：分針固定指向 12，時針指向整點數字）
+            // 紅色長針（分針指向 12）
+            parts.push(`
+                <line x1="0" y1="0" x2="0" y2="-82"
+                    stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+            `);
+
+            // 若為推算結束時刻題型，右鐘面先畫虛線參考起始時針，答對後才畫出實心結束時針
+            if (isInteractiveEndClock && q.mode === 'find_end_hour' && !isCurrentSolved) {
+                const startAngle = ((q.startHour % 12) * 30 - 90) * (Math.PI / 180);
+                const sx = (50 * Math.cos(startAngle)).toFixed(2);
+                const sy = (50 * Math.sin(startAngle)).toFixed(2);
+                parts.push(`
+                    <line x1="0" y1="0" x2="${sx}" y2="${sy}"
+                        stroke="#059669" stroke-opacity="0.45" stroke-width="6" stroke-dasharray="5 4" stroke-linecap="round" />
+                `);
+            }
+
+            // 綠色短針（時針）
+            if (displayHour !== null && displayHour !== undefined) {
+                const hourAngle = ((displayHour % 12) * 30 - 90) * (Math.PI / 180);
+                const hourLen = 50;
+                const hx = (hourLen * Math.cos(hourAngle)).toFixed(2);
+                const hy = (hourLen * Math.sin(hourAngle)).toFixed(2);
+
+                parts.push(`
+                    <line x1="0" y1="0" x2="${hx}" y2="${hy}"
+                        stroke="#059669" stroke-width="7" stroke-linecap="round" />
+                `);
+            }
+
+            // 6. 中心圓軸
+            parts.push(`<circle cx="0" cy="0" r="6" fill="#0f172a" />`);
+            parts.push(`<circle cx="0" cy="0" r="2.2" fill="#ffffff" />`);
+
+            svg.innerHTML = parts.join('');
+        }
+
+        /**
+         * 處理學生點擊右側鐘面數字來手動點數大格
+         */
+        function handleClockNumberClick(clickedHour) {
+            const steps = getClockwiseSteps(currentQuestion.startHour, clickedHour);
+            // 若點到起點本身且目前已有步數，則歸零
+            if (clickedHour === currentQuestion.startHour && manualClickedSteps > 0) {
+                manualClickedSteps = 0;
+            } else {
+                manualClickedSteps = steps;
+            }
+            updateManualCountUI();
+            renderBothClocks();
+        }
+
+        function resetManualCount() {
+            manualClickedSteps = 0;
+            updateManualCountUI();
+            renderBothClocks();
+        }
+
+        function updateManualCountUI() {
+            const badge = document.getElementById('manual-count-badge');
+            if (badge) {
+                badge.textContent = manualClickedSteps;
+            }
+        }
+
+        /**
+         * 切換顯示／隱藏「時針走過大格提示」
+         */
+        function toggleSectorHint() {
+            showSectorHint = !showSectorHint;
+            const btnText = document.getElementById('hint-btn-text');
+            if (btnText) {
+                btnText.textContent = showSectorHint ? '隱藏時針走過大格提示' : '顯示時針走過大格提示';
+            }
+            renderBothClocks();
+        }
+
+        /**
+         * 同時更新左右兩個鐘面與上方標籤
+         */
+        function renderBothClocks() {
+            const q = currentQuestion;
+            const startLabel = document.getElementById('start-time-label');
+            const endLabel = document.getElementById('end-time-label');
+
+            if (startLabel) {
+                startLabel.textContent = `${q.startPeriod} ${q.startHour} 時`;
+            }
+
+            renderSingleClock('svg-start-clock', q.startHour, false);
+
+            if (q.mode === 'find_end_hour' && !isCurrentSolved) {
+                if (endLabel) {
+                    endLabel.textContent = `${q.endPeriod} ？ 時`;
+                }
+                renderSingleClock('svg-end-clock', null, true);
+            } else {
+                if (endLabel) {
+                    endLabel.textContent = `${q.endPeriod} ${q.endHour} 時`;
+                }
+                renderSingleClock('svg-end-clock', q.endHour, true);
+            }
+        }
+
+        /**
+         * 載入指定題號的題目
+         */
+        function loadQuestion(index) {
+            currentIndex = index;
+            isCurrentSolved = false;
+            manualClickedSteps = 0;
+            updateManualCountUI();
+
+            const progressBadge = document.getElementById('progress-badge');
+            const numBadge = document.getElementById('question-number-badge');
+            const catBadge = document.getElementById('category-badge');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            if (index < presetQuestions.length) {
+                currentQuestion = Object.assign({}, presetQuestions[index]);
+                if (progressBadge) {
+                    progressBadge.textContent = `基礎範例：第 ${index + 1} 題 / 共 ${presetQuestions.length} 題`;
+                }
+            } else {
+                currentQuestion = generateRandomQuestion(index);
+                if (progressBadge) {
+                    progressBadge.textContent = `隨機練習：第 ${index + 1} 題（已答對 ${solvedCount} 題）`;
+                }
+            }
+
+            if (numBadge) {
+                numBadge.textContent = `(${currentQuestion.labelNo})`;
+            }
+
+            if (catBadge) {
+                catBadge.textContent = currentQuestion.category;
+                if (currentQuestion.category === '同為上午／下午') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '跨中午 12 時情境') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-orange-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '推算結束時刻') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-2xs';
+                } else {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-teal-600 text-white shadow-2xs';
+                }
+            }
+
+            renderBothClocks();
+            renderQuestionArea(currentQuestion);
+
+            if (feedbackBox) {
+                feedbackBox.innerHTML = `<p class="text-slate-400 text-sm text-center">請填寫數字後按 Enter 鍵，或點擊下方「對答案」按鈕</p>`;
+            }
+        }
+
+        /**
+         * 渲染題目敘述與單一數字輸入方塊
+         */
+        function renderQuestionArea(q) {
+            const area = document.getElementById('question-content-area');
+            if (!area) return;
+
+            const boxClass = 'ans-input math-font text-center text-2xl sm:text-3xl font-extrabold text-amber-900 bg-amber-50/70 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/20 focus:bg-white transition-all py-2 px-3 w-24 sm:w-28';
+
+            area.innerHTML = `
+                <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                    <span class="math-font text-amber-700 mr-1">(${q.labelNo})</span>${q.storyPrompt}
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+                    <span>${q.inputPrefix}</span>
+                    <input type="text" id="ans-0" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="答案數字"
+                        class="${boxClass}" />
+                    <span>${q.inputSuffix}</span>
+                </div>
+            `;
+
+            const inp = document.getElementById('ans-0');
+            if (inp) {
+                inp.addEventListener('input', () => {
+                    inp.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop', 'border-amber-400');
+                    inp.classList.add('border-slate-300', 'bg-amber-50/70', 'text-amber-900');
+                    inp.value = inp.value.replace(/[^0-9]/g, '');
+                });
+                inp.addEventListener('focus', () => inp.select());
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (isCurrentSolved) {
+                            nextQuestion();
+                        } else {
+                            checkAnswer();
+                        }
+                    }
+                });
+                inp.focus();
+            }
+        }
+
+        /**
+         * 對答案邏輯
+         */
+        function checkAnswer() {
+            const inp = document.getElementById('ans-0');
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!inp || !feedbackBox) return;
+
+            const rawVal = inp.value.trim();
+            if (rawVal === '') {
+                inp.classList.remove('border-slate-300');
+                inp.classList.add('border-amber-500', 'bg-amber-100/70');
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-center font-medium text-sm sm:text-base">
+                        ⚠️ 還沒有填寫數字喔！請輸入答案後再按「對答案」。
+                    </div>
+                `;
+                inp.focus();
+                return;
+            }
+
+            const userVal = Number(rawVal);
+            const q = currentQuestion;
+            const isCorrect = userVal === q.answer;
+
+            const userDisplay = q.mode === 'find_end_hour'
+                ? `${q.endPeriod} ${userVal} 時`
+                : `${userVal} 小時`;
+
+            // 寫入作答紀錄
+            addAttemptRecord({
+                category: q.category,
+                questionText: `(${q.labelNo}) ${q.storyPrompt}`,
+                userAnswer: userDisplay,
+                correctAnswer: q.answerDisplay,
+                isCorrect
+            });
+
+            inp.classList.remove('border-slate-300', 'bg-amber-50/70', 'text-amber-900', 'border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop');
+            void feedbackBox.offsetWidth;
+
+            if (isCorrect) {
+                isCurrentSolved = true;
+                inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop');
+
+                // 若為推算結束時刻題型，答對後將右側鐘面的結束時針顯示出來
+                renderBothClocks();
+
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 text-center font-bold text-sm sm:text-base shadow-2xs animate-pop">
+                        ✅ 答對了！${q.hintExplanation}
+                    </div>
+                `;
+
+                if (!q.solved) {
+                    q.solved = true;
+                    solvedCount++;
+                    if (currentIndex >= presetQuestions.length) {
+                        const badge = document.getElementById('progress-badge');
+                        if (badge) {
+                            badge.textContent = `隨機練習：第 ${currentIndex + 1} 題（已答對 ${solvedCount} 題）`;
+                        }
+                    }
+                }
+            } else {
+                isCurrentSolved = false;
+                inp.classList.add('border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake');
+
+                // 針對跨中午 12 點與一般題型給予具體分步驟引導
+                let stepGuide = '';
+                if (q.crossNoon) {
+                    const toNoon = 12 - q.startHour;
+                    stepGuide = `💡 分兩段數數看：從上午 ${q.startHour} 時到中午 12 時經過 <strong>${toNoon} 小時</strong>，再從 12 時到下午 ${q.endHour} 時經過 <strong>${q.endHour} 小時</strong>，合起來是幾小時呢？`;
+                } else if (q.mode === 'find_end_hour') {
+                    stepGuide = `💡 從 ${q.startHour} 時開始，在右邊鐘面上順時針點選 <strong>${q.elapsedHours} 大格</strong>，看看時針會走到數字幾喔！`;
+                } else {
+                    stepGuide = `💡 可以點擊右上角「顯示時針走過大格提示」，數數看綠色時針從 ${q.startHour} 走到 ${q.endHour} 經過了幾大格！`;
+                }
+
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-center font-medium text-sm sm:text-base animate-shake">
+                        ❌ 再算算看喔！${stepGuide}
+                    </div>
+                `;
+                inp.focus();
+                inp.select();
+            }
+        }
+
+        function nextQuestion() {
+            loadQuestion(currentIndex + 1);
+        }
+
+        /* ================= 作答紀錄與統計管理 ================= */
+
+        function loadHistoryFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        attemptHistory = parsed;
+                    }
+                }
+            } catch (e) {
+                attemptHistory = [];
+            }
+            renderHistory();
+        }
+
+        function saveHistoryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(attemptHistory));
+            } catch (e) {
+                // 忽略儲存空間限制
+            }
+        }
+
+        function addAttemptRecord({ category, questionText, userAnswer, correctAnswer, isCorrect }) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+            attemptHistory.push({
+                attemptId: attemptHistory.length + 1,
+                category,
+                questionText,
+                userAnswer,
+                correctAnswer,
+                isCorrect,
+                timestamp: timeStr
+            });
+
+            saveHistoryToStorage();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const total = attemptHistory.length;
+            const correctTotal = attemptHistory.filter(r => r.isCorrect).length;
+            const accuracy = total === 0 ? 0 : Math.round((correctTotal / total) * 100);
+
+            const elTotal = document.getElementById('stat-total');
+            const elCorrect = document.getElementById('stat-correct');
+            const elAccuracy = document.getElementById('stat-accuracy');
+
+            if (elTotal) elTotal.textContent = total;
+            if (elCorrect) elCorrect.textContent = correctTotal;
+            if (elAccuracy) elAccuracy.textContent = `${accuracy}%`;
+
+            const tbody = document.getElementById('history-table-body');
+            if (!tbody) return;
+
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-400 text-sm">
+                            尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const reversed = [...attemptHistory].reverse();
+            tbody.innerHTML = reversed.map(rec => {
+                const statusBadge = rec.isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ 正確</span>`
+                    : `<div class="flex flex-col items-center gap-0.5">
+                           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">✗ 錯誤</span>
+                           <span class="text-[11px] text-slate-500">正解：<strong class="text-slate-700">${rec.correctAnswer}</strong></span>
+                       </div>`;
+
+                const userStyle = rec.isCorrect ? 'text-emerald-700' : 'text-red-600';
+
+                return `
+                    <tr class="hover:bg-amber-50/30 transition-colors">
+                        <td class="py-2.5 px-3 sm:px-4 text-center math-font font-bold text-slate-500">
+                            #${rec.attemptId}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4">
+                            <span class="inline-block px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-900 text-xs font-bold">${rec.category}</span>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${rec.timestamp}</div>
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-medium text-slate-800">
+                            ${rec.questionText}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-extrabold ${userStyle}">
+                            ${rec.userAnswer}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 text-center">
+                            ${statusBadge}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function requestClearHistory() {
+            const btn = document.getElementById('btn-clear-history');
+            if (!btn || attemptHistory.length === 0) return;
+
+            if (btn.dataset.confirming === 'true') {
+                attemptHistory = [];
+                saveHistoryToStorage();
+                renderHistory();
+                btn.dataset.confirming = 'false';
+                btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                if (confirmClearTimeout) clearTimeout(confirmClearTimeout);
+            } else {
+                btn.dataset.confirming = 'true';
+                btn.innerHTML = `<span>⚠️</span><span>確定清除？</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-red-600 border border-red-600 hover:bg-red-700 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                confirmClearTimeout = setTimeout(() => {
+                    btn.dataset.confirming = 'false';
+                    btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                }, 3500);
+            }
+        }
+
+        function exportCSV() {
+            const feedbackBox = document.getElementById('feedback-box');
+            if (attemptHistory.length === 0) {
+                if (feedbackBox) {
+                    feedbackBox.innerHTML = `
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-center font-medium text-sm">
+                            ℹ️ 目前沒有作答紀錄可以匯出喔！
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            const headers = ['次數', '題型', '題目', '你的答案', '正確答案', '結果', '作答時間'];
+            const rows = attemptHistory.map(r => [
+                r.attemptId,
+                `"${r.category}"`,
+                `"${r.questionText}"`,
+                `"${r.userAnswer}"`,
+                `"${r.correctAnswer}"`,
+                r.isCorrect ? '正確' : '錯誤',
+                r.timestamp
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `整點至整點經過時間作答紀錄_${dateTag}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        /* ================= 初始化啟動 ================= */
+        let isInitialized = false;
+        function init() {
+            if (isInitialized) return;
+            isInitialized = true;
+            loadHistoryFromStorage();
+            loadQuestion(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
