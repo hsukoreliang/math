@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基本學習內容：NC-2-1-2 認識「百位」的位名，並進行 1000 以內位值單位的換算</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #eef2ff;
+            color: #1e293b;
+        }
+        .math-font {
+            font-family: 'Roboto Mono', 'Noto Sans TC', monospace;
+        }
+        /* 隱藏數字輸入框上下箭頭 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* 錯誤晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* 答對彈跳動畫 */
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-6">
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-2xl space-y-5">
+
+        <!-- 1. 頂部學習重點提醒卡片 -->
+        <header class="bg-white border border-indigo-200 border-l-[6px] border-l-indigo-600 rounded-r-xl rounded-l-sm shadow-sm p-4 sm:p-5">
+            <h1 class="text-base sm:text-lg font-bold text-indigo-800 leading-snug mb-2.5">
+                基本學習內容：NC-2-1-2 認識「百位」的位名，並進行 1000 以內位值單位的換算（對應課綱 N-2-1 一千以內的數）。
+            </h1>
+            <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5">
+                <p class="font-bold text-slate-900">重點提醒：</p>
+                <ul class="space-y-1.5 pl-1">
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-indigo-800 bg-indigo-100 border border-indigo-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">位值換算</span>
+                        <span><strong class="text-emerald-700">10 個一</strong>是 <strong class="text-sky-700">1 個十 (10)</strong>，<strong class="text-sky-700">10 個十</strong>是 <strong class="text-amber-700">1 個百 (100)</strong>，<strong class="text-amber-700">10 個百</strong>是 <strong class="text-rose-700">1 個千 (1000)</strong>。</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-purple-800 bg-purple-100 border border-purple-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">位名順序</span>
+                        <span>從右邊數起第 1 位是「<strong class="text-emerald-700">個位</strong>」，第 2 位是「<strong class="text-sky-700">十位</strong>」，第 3 位是「<strong class="text-amber-700">百位</strong>」，第 4 位是「<strong class="text-rose-700">千位</strong>」。</span>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- 小節標題與進度指示 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-indigo-600 rounded-full inline-block"></span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+                    千以內的位名與位值換算練習
+                </h2>
+            </div>
+            <span id="progress-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-900">
+                基礎範例：第 1 題 / 共 6 題
+            </span>
+        </div>
+
+        <!-- 2. 單題互動卡片 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-md overflow-hidden">
+
+            <!-- 頂部工具列：括號題號、題型標籤與「顯示位值表與積木提示」按鈕 -->
+            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border-b border-slate-200 py-3.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="question-number-badge" class="math-font text-sm sm:text-base font-extrabold text-indigo-900 bg-white px-2.5 py-0.5 rounded-md border border-indigo-300">
+                        (1)
+                    </span>
+                    <span id="category-badge" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-2xs">
+                        位值積木點數
+                    </span>
+                </div>
+
+                <!-- 顯示位值表與積木提示開關 -->
+                <button type="button" id="btn-toggle-hint" onclick="toggleVisualHint()"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-indigo-900 bg-white border border-indigo-300 hover:bg-indigo-50 active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <span>🧱</span>
+                    <span id="hint-btn-text">顯示位值表與積木提示</span>
+                </button>
+            </div>
+
+            <!-- 位值表與積木換算提示面板 (點擊切換顯示) -->
+            <div id="place-value-hint-panel" class="hidden bg-amber-50/95 border-b border-amber-200 px-4 sm:px-6 py-4 transition-all">
+                <div class="max-w-lg mx-auto">
+                    <div class="text-xs sm:text-sm font-bold text-amber-900 mb-2 flex items-center justify-between">
+                        <span>📊 千、百、十、個位值對照表</span>
+                        <span class="text-[11px] font-normal text-amber-700">滿 10 就進 1 到前一位</span>
+                    </div>
+                    <div class="grid grid-cols-4 border-2 border-indigo-300 rounded-xl overflow-hidden bg-white text-center shadow-2xs">
+                        <div class="border-r border-indigo-200">
+                            <div class="bg-rose-100 text-rose-900 text-xs font-extrabold py-1 border-b border-indigo-200">千位</div>
+                            <div id="pv-cell-th" class="math-font text-xl sm:text-2xl font-black text-rose-700 py-2">-</div>
+                        </div>
+                        <div class="border-r border-indigo-200">
+                            <div class="bg-amber-100 text-amber-900 text-xs font-extrabold py-1 border-b border-indigo-200">百位</div>
+                            <div id="pv-cell-h" class="math-font text-xl sm:text-2xl font-black text-amber-700 py-2">3</div>
+                        </div>
+                        <div class="border-r border-indigo-200">
+                            <div class="bg-sky-100 text-sky-900 text-xs font-extrabold py-1 border-b border-indigo-200">十位</div>
+                            <div id="pv-cell-t" class="math-font text-xl sm:text-2xl font-black text-sky-700 py-2">4</div>
+                        </div>
+                        <div>
+                            <div class="bg-emerald-100 text-emerald-900 text-xs font-extrabold py-1 border-b border-indigo-200">個位</div>
+                            <div id="pv-cell-o" class="math-font text-xl sm:text-2xl font-black text-emerald-700 py-2">5</div>
+                        </div>
+                    </div>
+                    <p id="pv-hint-detail" class="text-xs sm:text-sm text-amber-900 mt-2.5 text-center font-medium">
+                        提示：3 個百是 300，4 個十是 40，5 個一是 5，合起來是 345。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 題目作答主區域 -->
+            <div class="p-4 sm:p-7 flex flex-col items-center justify-center bg-white">
+
+                <!-- 高解析度 SVG 視覺化圖示容器（位值積木或位值表） -->
+                <div id="svg-illustration-wrapper" class="w-full max-w-[490px] bg-slate-50/80 border border-slate-200 rounded-2xl p-3 sm:p-4 mb-5 flex items-center justify-center">
+                    <svg id="pv-svg" viewBox="0 0 490 215" class="w-full h-auto select-none" aria-label="位值積木與位值表圖示">
+                        <!-- 由 JavaScript 動態繪製 -->
+                    </svg>
+                </div>
+
+                <!-- 題目敘述與互動作答區 -->
+                <div id="question-content-area" class="w-full flex flex-col items-center justify-center gap-4 text-base sm:text-xl font-bold text-slate-800">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+
+                <!-- 即時回饋與防重複提示顯示區 -->
+                <div id="feedback-box" class="w-full max-w-lg mt-5 min-h-[3.75rem] flex items-center justify-center">
+                    <p class="text-slate-400 text-sm text-center">
+                        請選擇或填寫答案後，按 Enter 鍵或點擊下方「對答案」按鈕
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 底部主操作按鈕區：對答案、下一題 -->
+        <footer class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button type="button" id="btn-check" onclick="checkAnswer()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>✔</span>
+                <span>對答案</span>
+            </button>
+
+            <button type="button" id="btn-next" onclick="nextQuestion()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-indigo-950 bg-indigo-100 border-2 border-indigo-300 hover:bg-indigo-200 active:scale-95 transition-all text-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>下一題</span>
+                <span>➔</span>
+            </button>
+        </footer>
+
+        <!-- 4. 作答紀錄與學習統計區塊 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-sm overflow-hidden mt-6">
+            <!-- 紀錄標題與操作按鈕列 -->
+            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📋</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800">作答紀錄</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportCSV()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-indigo-900 bg-white border border-indigo-300 hover:bg-indigo-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>📥</span>
+                        <span>匯出紀錄 (CSV)</span>
+                    </button>
+                    <button type="button" id="btn-clear-history" onclick="requestClearHistory()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>🗑️</span>
+                        <span>清除紀錄</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 統計數據卡片列 -->
+            <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50/70 border-b border-slate-200 py-3 px-2 text-center">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">總作答次數</div>
+                    <div id="stat-total" class="math-font text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對次數</div>
+                    <div id="stat-correct" class="math-font text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對率</div>
+                    <div id="stat-accuracy" class="math-font text-lg sm:text-xl font-extrabold text-indigo-700 mt-0.5">0%</div>
+                </div>
+            </div>
+
+            <!-- 作答紀錄表格 -->
+            <div class="overflow-x-auto max-h-80 overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-16">題號/次序</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題型</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題目內容</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">你的作答</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center">結果</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td colspan="5" class="py-8 text-center text-slate-400 text-sm">
+                                尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 6 道精選基礎範例題庫（題號以 (1)、(2)... 標示），涵蓋 NC-2-1-2 与 N-2-1 三大核心目標：
+         * (1) Type A：位值積木點數與表示（3 個百格板、4 個十條、5 個白色小積木 -> 345）
+         * (2) Type B：位值表位名辨識（648 的「百位」數字是幾？表示幾個百？）
+         * (3) Type C：1000 以內位值單位換算－十個一數進百（30 個十是多少？-> 300）
+         * (4) Type C：1000 以內位值單位換算－幾百幾十合起來（7 個百和 14 個十合起來是多少？-> 840）
+         * (5) Type B：位值表位名判斷（在 907 中，數字 9 在什麼位？-> 百位）
+         * (6) Type C：認識 1000 與百個一數（10 個百合起來是多少？-> 1000；230 是幾個十？-> 23）
+         */
+        const presetQuestions = [
+            {
+                type: 'A',
+                category: '位值積木點數',
+                labelNo: 1,
+                hundreds: 3,
+                tens: 4,
+                ones: 5,
+                totalValue: 345,
+                questionText: '數數看圖中共有幾個百格板、幾個十條和幾個白色小積木，合起來是多少？',
+                hintDetail: '提示：3 個百格板是 300，4 個十條是 40，5 個白色小積木是 5，合起來是 345。',
+                explanation: '3 個百、4 個十和 5 個一，合起來就是 345！'
+            },
+            {
+                type: 'B_digit',
+                category: '位值表位名辨識',
+                labelNo: 2,
+                targetNumber: 648,
+                askPlace: '百位',
+                correctDigit: 6,
+                correctCount: 6,
+                questionText: '觀察位值表，在 648 這個數中，「百位」數字是幾？表示有幾個百？',
+                hintDetail: '提示：從右邊數起第 1 位是個位 (8)，第 2 位是十位 (4)，第 3 位是百位 (6)。',
+                explanation: '648 的百位數字是 6，表示有 6 個百（也就是 600）！'
+            },
+            {
+                type: 'C_convert',
+                category: '位值單位換算',
+                labelNo: 3,
+                subMode: 'tens_to_num',
+                tensCount: 30,
+                totalValue: 300,
+                visualHundreds: 3,
+                visualTens: 0,
+                visualOnes: 0,
+                questionText: '10 個十是 1 個百，那麼「30 個十」合起來是多少？',
+                prefixText: '30 個十 =',
+                suffixText: '',
+                hintDetail: '提示：10 個十是 100，20 個十是 200，30 個十就是 3 個百（300）！',
+                explanation: '每 10 個十換成 1 個百，30 個十可以換成 3 個百，就是 300！'
+            },
+            {
+                type: 'C_convert',
+                category: '位值單位換算',
+                labelNo: 4,
+                subMode: 'compound_to_num',
+                rawH: 7,
+                rawT: 14,
+                totalValue: 840,
+                visualHundreds: 8,
+                visualTens: 4,
+                visualOnes: 0,
+                questionText: '7 個百和 14 個十，合起來是多少？',
+                prefixText: '7 個百和 14 個十合起來是',
+                suffixText: '',
+                hintDetail: '提示：14 個十可以分成「10 個十（1 個百）」和「4 個十」，所以 7 + 1 = 8 個百和 4 個十！',
+                explanation: '14 個十就是 1 個百 4 個十，加上原本的 7 個百，合起來是 8 個百 4 個十，也就是 840！'
+            },
+            {
+                type: 'B_place_name',
+                category: '位值表位名辨識',
+                labelNo: 5,
+                targetNumber: 907,
+                highlightDigit: 9,
+                highlightPlace: '百位',
+                options: ['個位', '十位', '百位', '千位'],
+                questionText: '在 907 這個數中，數字「9」所在的位名是什麼？',
+                hintDetail: '提示：7 在個位，0 在十位，9 在從右邊數起第 3 位，叫做「百位」！',
+                explanation: '907 的 9 在從右邊數起第 3 位，位名是「百位」，表示 9 個百！'
+            },
+            {
+                type: 'C_convert',
+                category: '位值單位換算',
+                labelNo: 6,
+                subMode: 'hundreds_to_thousand',
+                hundredsCount: 10,
+                totalValue: 1000,
+                visualHundreds: 10,
+                visualTens: 0,
+                visualOnes: 0,
+                questionText: '1 個百格板是 100，10 個百格板合起來是多少？',
+                prefixText: '10 個百 =',
+                suffixText: '',
+                hintDetail: '提示：一百、二百、三百……數到十個百，滿 10 個百就進位成「1 個千（1000）」！',
+                explanation: '10 個百是 1 個千，寫作 1000！'
+            }
+        ];
+
+        const STORAGE_KEY = 'nc_2_1_2_place_value_records';
+
+        // 嚴格防重複計分狀態變數
+        let isCurrentQuestionSolved = false;
+        let isChecking = false;
+
+        let currentIndex = 0;
+        let currentQuestion = Object.assign({}, presetQuestions[0]);
+        let solvedCount = 0;
+        let attemptHistory = [];
+        let showVisualHint = false;
+        let confirmClearTimeout = null;
+        let selectedPlaceOption = '';
+
+        /**
+         * 第 (7) 題起隨機出題（嚴格限制數值在 1000 以內，絕不超過 1000）
+         */
+        function generateRandomQuestion(index) {
+            const labelNo = index + 1;
+            const cycle = (index - presetQuestions.length) % 3;
+
+            if (cycle === 0) {
+                // Type A：隨機位值積木點數（101 ~ 999）
+                const h = randInt(1, 8);
+                const t = randInt(0, 9);
+                const o = randInt(1, 9);
+                const total = h * 100 + t * 10 + o;
+                return {
+                    type: 'A',
+                    category: '位值積木點數',
+                    labelNo,
+                    hundreds: h,
+                    tens: t,
+                    ones: o,
+                    totalValue: total,
+                    questionText: '數數看圖中共有幾個百格板、幾個十條和幾個白色小積木，合起來是多少？',
+                    hintDetail: `提示：${h} 個百是 ${h * 100}，${t} 個十是 ${t * 10}，${o} 個一是 ${o}，合起來是 ${total}。`,
+                    explanation: `${h} 個百、${t} 個十和 ${o} 個一，合起來就是 ${total}！`
+                };
+            } else if (cycle === 1) {
+                // Type B：隨機位值表辨識（數字與位名交替出題）
+                const h = randInt(1, 9);
+                const t = randInt(0, 9);
+                const o = randInt(0, 9);
+                const num = h * 100 + t * 10 + o;
+
+                if (Math.random() < 0.5) {
+                    return {
+                        type: 'B_digit',
+                        category: '位值表位名辨識',
+                        labelNo,
+                        targetNumber: num,
+                        askPlace: '百位',
+                        correctDigit: h,
+                        correctCount: h,
+                        questionText: `觀察位值表，在 ${num} 這個數中，「百位」數字是幾？表示有幾個百？`,
+                        hintDetail: `提示：${num} 的個位是 ${o}，十位是 ${t}，百位數字是 ${h}。`,
+                        explanation: `${num} 的百位數字是 ${h}，表示有 ${h} 個百（${h * 100}）！`
+                    };
+                } else {
+                    // 保證三個數位不重複以便明確詢問某個數字的位名
+                    let dH = randInt(1, 9);
+                    let dT = randInt(0, 9);
+                    while (dT === dH) dT = randInt(0, 9);
+                    let dO = randInt(0, 9);
+                    while (dO === dH || dO === dT) dO = randInt(0, 9);
+                    const distinctNum = dH * 100 + dT * 10 + dO;
+
+                    const pick = randInt(0, 2);
+                    const targetDigit = pick === 0 ? dH : (pick === 1 ? dT : dO);
+                    const targetPlace = pick === 0 ? '百位' : (pick === 1 ? '十位' : '個位');
+
+                    return {
+                        type: 'B_place_name',
+                        category: '位值表位名辨識',
+                        labelNo,
+                        targetNumber: distinctNum,
+                        highlightDigit: targetDigit,
+                        highlightPlace: targetPlace,
+                        options: ['個位', '十位', '百位', '千位'],
+                        questionText: `在 ${distinctNum} 這個數中，數字「${targetDigit}」所在的位名是什麼？`,
+                        hintDetail: `提示：從右邊數起第 1 位是個位 (${dO})，第 2 位是十位 (${dT})，第 3 位是百位 (${dH})。`,
+                        explanation: `在 ${distinctNum} 中，數字 ${targetDigit} 所在的位名是「${targetPlace}」！`
+                    };
+                }
+            } else {
+                // Type C：隨機 1000 以內位值單位換算（確保總和不超過 1000）
+                const subPick = randInt(0, 2);
+                if (subPick === 0) {
+                    // 幾十個十是多少（20, 30, ..., 90, 100 個十）
+                    const tensCnt = randInt(2, 10) * 10;
+                    const total = tensCnt * 10;
+                    return {
+                        type: 'C_convert',
+                        category: '位值單位換算',
+                        labelNo,
+                        subMode: 'tens_to_num',
+                        tensCount: tensCnt,
+                        totalValue: total,
+                        visualHundreds: total / 100,
+                        visualTens: 0,
+                        visualOnes: 0,
+                        questionText: `10 個十是 1 個百，那麼「${tensCnt} 個十」合起來是多少？`,
+                        prefixText: `${tensCnt} 個十 =`,
+                        suffixText: '',
+                        hintDetail: `提示：每 10 個十可以換成 1 個百，${tensCnt} 個十就是 ${total / 100} 個百（${total}）！`,
+                        explanation: `${tensCnt} 個十合起來就是 ${total}！`
+                    };
+                } else if (subPick === 1) {
+                    // 數是多少個十（例如 230 是幾個十 -> 23 個十）
+                    const tensAns = randInt(12, 95);
+                    const total = tensAns * 10;
+                    const vh = Math.floor(total / 100);
+                    const vt = (total % 100) / 10;
+                    return {
+                        type: 'C_convert',
+                        category: '位值單位換算',
+                        labelNo,
+                        subMode: 'num_to_tens',
+                        totalValue: tensAns,
+                        displayNumber: total,
+                        visualHundreds: vh,
+                        visualTens: vt,
+                        visualOnes: 0,
+                        questionText: `1 個百是 10 個十，那麼「${total}」合起來是幾個十？`,
+                        prefixText: `${total} 是`,
+                        suffixText: '個十',
+                        hintDetail: `提示：${vh} 個百是 ${vh * 10} 個十，再加上 ${vt} 個十，一共是 ${tensAns} 個十！`,
+                        explanation: `${total} 裡面有 ${vh} 個百（${vh * 10} 個十）和 ${vt} 個十，合起來是 ${tensAns} 個十！`
+                    };
+                } else {
+                    // 幾百和十幾十合起來（確保總和 < 1000）
+                    const rawH = randInt(2, 7);
+                    const rawT = randInt(11, 19);
+                    const total = rawH * 100 + rawT * 10;
+                    return {
+                        type: 'C_convert',
+                        category: '位值單位換算',
+                        labelNo,
+                        subMode: 'compound_to_num',
+                        rawH,
+                        rawT,
+                        totalValue: total,
+                        visualHundreds: Math.floor(total / 100),
+                        visualTens: (total % 100) / 10,
+                        visualOnes: 0,
+                        questionText: `${rawH} 個百和 ${rawT} 個十，合起來是多少？`,
+                        prefixText: `${rawH} 個百和 ${rawT} 個十合起來是`,
+                        suffixText: '',
+                        hintDetail: `提示：${rawT} 個十是 1 個百 ${rawT - 10} 個十，加上 ${rawH} 個百，共有 ${rawH + 1} 個百 ${rawT - 10} 個十！`,
+                        explanation: `${rawH} 個百加上 ${rawT} 個十（1 個百 ${rawT - 10} 個十），合起來是 ${total}！`
+                    };
+                }
+            }
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * 更新可展開的「位值表與積木提示」面板內容
+         */
+        function updateHintPanel(q) {
+            const cellTh = document.getElementById('pv-cell-th');
+            const cellH = document.getElementById('pv-cell-h');
+            const cellT = document.getElementById('pv-cell-t');
+            const cellO = document.getElementById('pv-cell-o');
+            const detailEl = document.getElementById('pv-hint-detail');
+            if (!cellTh || !cellH || !cellT || !cellO || !detailEl) return;
+
+            let numVal = 0;
+            if (q.type === 'A') {
+                numVal = q.totalValue;
+            } else if (q.type === 'B_digit' || q.type === 'B_place_name') {
+                numVal = q.targetNumber;
+            } else {
+                numVal = q.subMode === 'num_to_tens' ? q.displayNumber : q.totalValue;
+            }
+
+            if (numVal === 1000) {
+                cellTh.textContent = '1';
+                cellH.textContent = '0';
+                cellT.textContent = '0';
+                cellO.textContent = '0';
+            } else {
+                cellTh.textContent = '-';
+                cellH.textContent = Math.floor(numVal / 100);
+                cellT.textContent = Math.floor((numVal % 100) / 10);
+                cellO.textContent = numVal % 10;
+            }
+
+            detailEl.textContent = q.hintDetail;
+        }
+
+        /**
+         * 切換顯示／隱藏「位值表與積木提示」
+         */
+        function toggleVisualHint() {
+            showVisualHint = !showVisualHint;
+            const panel = document.getElementById('place-value-hint-panel');
+            const btnText = document.getElementById('hint-btn-text');
+            if (panel && btnText) {
+                if (showVisualHint) {
+                    panel.classList.remove('hidden');
+                    btnText.textContent = '隱藏位值表與積木提示';
+                } else {
+                    panel.classList.add('hidden');
+                    btnText.textContent = '顯示位值表與積木提示';
+                }
+            }
+            renderQuestionSVG(currentQuestion);
+        }
+
+        /**
+         * 繪製高解析度 SVG 圖示（位值積木：百格板、十條、白色小積木；或位值表視覺卡）
+         */
+        function renderQuestionSVG(q) {
+            const svg = document.getElementById('pv-svg');
+            if (!svg) return;
+
+            let parts = [];
+
+            if (q.type === 'A' || q.type === 'C_convert') {
+                const hCount = q.type === 'A' ? q.hundreds : q.visualHundreds;
+                const tCount = q.type === 'A' ? q.tens : q.visualTens;
+                const oCount = q.type === 'A' ? q.ones : q.visualOnes;
+
+                // 三欄背景區塊：百格板區、十條區、白色小積木區
+                parts.push(`
+                    <rect x="8" y="8" width="215" height="199" rx="12" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" />
+                    <text x="115" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">百格板（1 個百 = 100）</text>
+
+                    <rect x="232" y="8" width="138" height="199" rx="12" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5" />
+                    <text x="301" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">十條（1 個十 = 10）</text>
+
+                    <rect x="379" y="8" width="103" height="199" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
+                    <text x="430" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">小積木（1）</text>
+                `);
+
+                // 1. 繪製百格板（橘黃色 10x10 網格小方塊，最多 10 片，分兩排排列）
+                const flatSize = 34;
+                const flatCols = 5;
+                for (let i = 0; i < hCount; i++) {
+                    const col = i % flatCols;
+                    const row = Math.floor(i / flatCols);
+                    const fx = 18 + col * (flatSize + 6);
+                    const fy = 42 + row * (flatSize + 18);
+
+                    parts.push(`<rect x="${fx}" y="${fy}" width="${flatSize}" height="${flatSize}" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />`);
+                    // 內部簡易格線表現百格板質感
+                    for (let g = 1; g <= 4; g++) {
+                        const offset = (flatSize / 5) * g;
+                        parts.push(`<line x1="${fx + offset}" y1="${fy}" x2="${fx + offset}" y2="${fy + flatSize}" stroke="#fef3c7" stroke-width="0.7" />`);
+                        parts.push(`<line x1="${fx}" y1="${fy + offset}" x2="${fx + flatSize}" y2="${fy + offset}" stroke="#fef3c7" stroke-width="0.7" />`);
+                    }
+                    if (showVisualHint) {
+                        parts.push(`<text x="${fx + flatSize / 2}" y="${fy + flatSize + 11}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b45309" font-family="'Roboto Mono', sans-serif">${(i + 1) * 100}</text>`);
+                    }
+                }
+                if (hCount === 0) {
+                    parts.push(`<text x="115" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#cbd5e1">（沒有百格板）</text>`);
+                }
+
+                // 2. 繪製十條（藍色 10 格長條，最多 9 條）
+                const rodW = 9;
+                const rodH = 88;
+                const totalRodsW = tCount * rodW + Math.max(0, tCount - 1) * 4;
+                const rodStartX = 301 - totalRodsW / 2;
+                for (let i = 0; i < tCount; i++) {
+                    const rx = rodStartX + i * (rodW + 4);
+                    const ry = 55;
+                    parts.push(`<rect x="${rx}" y="${ry}" width="${rodW}" height="${rodH}" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2" />`);
+                    for (let seg = 1; seg < 10; seg++) {
+                        const sy = ry + (rodH / 10) * seg;
+                        parts.push(`<line x1="${rx}" y1="${sy}" x2="${rx + rodW}" y2="${sy}" stroke="#bae6fd" stroke-width="0.7" />`);
+                    }
+                    if (showVisualHint) {
+                        parts.push(`<text x="${rx + rodW / 2}" y="${ry + rodH + 14}" text-anchor="middle" font-size="9" font-weight="900" fill="#0369a1" font-family="'Roboto Mono', sans-serif">${i + 1}</text>`);
+                    }
+                }
+                if (tCount === 0) {
+                    parts.push(`<text x="301" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">（沒有十條）</text>`);
+                }
+
+                // 3. 繪製白色／綠色小積木（1 單位方塊，最多 9 個，每排 3 個）
+                const cubeSize = 16;
+                for (let i = 0; i < oCount; i++) {
+                    const col = i % 3;
+                    const row = Math.floor(i / 3);
+                    const cx = 396 + col * (cubeSize + 8);
+                    const cy = 58 + row * (cubeSize + 14);
+                    parts.push(`<rect x="${cx}" y="${cy}" width="${cubeSize}" height="${cubeSize}" rx="3" fill="#10b981" stroke="#064e3b" stroke-width="1.4" />`);
+                    if (showVisualHint) {
+                        parts.push(`<text x="${cx + cubeSize / 2}" y="${cy + 11.5}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff" font-family="'Roboto Mono', sans-serif">${i + 1}</text>`);
+                    }
+                }
+                if (oCount === 0) {
+                    parts.push(`<text x="430" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">（沒有小積木）</text>`);
+                }
+
+                // 若為 Type C 位值單位換算題，在底部加上換算關係橫幅
+                if (q.type === 'C_convert') {
+                    let bannerText = '';
+                    if (q.subMode === 'tens_to_num') {
+                        bannerText = `換算思考：${q.tensCount} 個十 ＝ 每 10 個十換成 1 個百 ＝ ${q.visualHundreds} 個百`;
+                    } else if (q.subMode === 'compound_to_num') {
+                        bannerText = `換算思考：${q.rawH} 個百 ＋ ${q.rawT} 個十（1 個百 ${q.rawT - 10} 個十）`;
+                    } else if (q.subMode === 'hundreds_to_thousand') {
+                        bannerText = `換算思考：10 個百 ＝ 1 個千（1000）`;
+                    } else if (q.subMode === 'num_to_tens') {
+                        bannerText = `換算思考：${q.visualHundreds} 個百（${q.visualHundreds * 10} 個十）＋ ${q.visualTens} 個十`;
+                    }
+                    parts.push(`
+                        <rect x="24" y="172" width="442" height="26" rx="8" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.3" />
+                        <text x="245" y="189" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3730a3">${bannerText}</text>
+                    `);
+                }
+            } else {
+                // Type B：大型位值表圖示（千位 | 百位 | 十位 | 個位）
+                const num = q.targetNumber;
+                const dH = Math.floor(num / 100);
+                const dT = Math.floor((num % 100) / 10);
+                const dO = num % 10;
+
+                const cols = [
+                    { name: '千位', val: '', bg: '#ffe4e6', headerCol: '#9f1239', valCol: '#be123c' },
+                    { name: '百位', val: String(dH), bg: '#fef3c7', headerCol: '#92400e', valCol: '#b45309' },
+                    { name: '十位', val: String(dT), bg: '#e0f2fe', headerCol: '#075985', valCol: '#0369a1' },
+                    { name: '個位', val: String(dO), bg: '#d1fae5', headerCol: '#065f46', valCol: '#047857' }
+                ];
+
+                const startX = 45;
+                const colW = 100;
+                const tableY = 32;
+                const headerH = 44;
+                const bodyH = 95;
+
+                // 外框陰影
+                parts.push(`<rect x="${startX}" y="${tableY}" width="${colW * 4}" height="${headerH + bodyH}" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.5" />`);
+
+                cols.forEach((c, idx) => {
+                    const x = startX + idx * colW;
+                    const isTargetCol = (q.type === 'B_digit' && c.name === '百位') ||
+                                        (q.type === 'B_place_name' && showVisualHint && c.name === q.highlightPlace);
+
+                    // 表頭底色
+                    parts.push(`<rect x="${x + 1}" y="${tableY + 1}" width="${colW - 2}" height="${headerH - 1}" fill="${c.bg}" />`);
+                    parts.push(`<text x="${x + colW / 2}" y="${tableY + 28}" text-anchor="middle" font-size="18" font-weight="900" fill="${c.headerCol}">${c.name}</text>`);
+
+                    // 數字內容
+                    parts.push(`<text x="${x + colW / 2}" y="${tableY + headerH + 62}" text-anchor="middle" font-size="42" font-weight="900" fill="${c.valCol}" font-family="'Roboto Mono', sans-serif">${c.val}</text>`);
+
+                    // 欄位分隔線
+                    if (idx > 0) {
+                        parts.push(`<line x1="${x}" y1="${tableY}" x2="${x}" y2="${tableY + headerH + bodyH}" stroke="#94a3b8" stroke-width="2" />`);
+                    }
+
+                    // 強調框線（百位題型或開啟小提示時）
+                    if (isTargetCol) {
+                        parts.push(`<rect x="${x + 3}" y="${tableY + 3}" width="${colW - 6}" height="${headerH + bodyH - 6}" rx="9" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="6 3" />`);
+                    }
+                });
+
+                // 表頭與數字區水平分隔線
+                parts.push(`<line x1="${startX}" y1="${tableY + headerH}" x2="${startX + colW * 4}" y2="${tableY + headerH}" stroke="#475569" stroke-width="2.2" />`);
+
+                // 底部提示說明
+                parts.push(`
+                    <text x="245" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">
+                        從右邊數起：第 1 位是「個位」，第 2 位是「十位」，第 3 位是「百位」
+                    </text>
+                `);
+            }
+
+            svg.innerHTML = parts.join('');
+        }
+
+        /**
+         * 啟用或鎖定「對答案」按鈕的視覺與互動狀態
+         */
+        function setCheckButtonLocked(locked) {
+            const btnCheck = document.getElementById('btn-check');
+            if (!btnCheck) return;
+
+            if (locked) {
+                btnCheck.disabled = true;
+                btnCheck.style.pointerEvents = 'none';
+                btnCheck.className = 'w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-slate-400 bg-slate-200 border-2 border-slate-300 transition-all text-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-75';
+                btnCheck.innerHTML = '<span>✔</span><span>已答對（請按下一題）</span>';
+            } else {
+                btnCheck.disabled = false;
+                btnCheck.style.pointerEvents = 'auto';
+                btnCheck.className = 'w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer';
+                btnCheck.innerHTML = '<span>✔</span><span>對答案</span>';
+            }
+        }
+
+        /**
+         * 載入新題目（唯一將 isCurrentQuestionSolved 重設為 false 的地方）
+         */
+        function loadQuestion(index) {
+            currentIndex = index;
+
+            // 重置防重複計分狀態與按鈕鎖定
+            isCurrentQuestionSolved = false;
+            isChecking = false;
+            selectedPlaceOption = '';
+            setCheckButtonLocked(false);
+
+            const progressBadge = document.getElementById('progress-badge');
+            const numBadge = document.getElementById('question-number-badge');
+            const catBadge = document.getElementById('category-badge');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            if (index < presetQuestions.length) {
+                currentQuestion = Object.assign({}, presetQuestions[index]);
+                if (progressBadge) {
+                    progressBadge.textContent = `基礎範例：第 ${index + 1} 題 / 共 ${presetQuestions.length} 題`;
+                }
+            } else {
+                currentQuestion = generateRandomQuestion(index);
+                if (progressBadge) {
+                    progressBadge.textContent = `隨機挑戰：第 ${index + 1} 題（已答對 ${solvedCount} 題）`;
+                }
+            }
+
+            if (numBadge) {
+                numBadge.textContent = `(${currentQuestion.labelNo})`;
+            }
+
+            if (catBadge) {
+                catBadge.textContent = currentQuestion.category;
+                if (currentQuestion.category === '位值積木點數') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '位值表位名辨識') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-purple-600 text-white shadow-2xs';
+                } else {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-2xs';
+                }
+            }
+
+            updateHintPanel(currentQuestion);
+            renderQuestionSVG(currentQuestion);
+            renderQuestionArea(currentQuestion);
+
+            if (feedbackBox) {
+                feedbackBox.innerHTML = `<p class="text-slate-400 text-sm text-center">請選擇或填寫答案後，按 Enter 鍵或點擊下方「對答案」按鈕</p>`;
+            }
+        }
+
+        /**
+         * 渲染各題型的作答互動介面
+         */
+        function renderQuestionArea(q) {
+            const area = document.getElementById('question-content-area');
+            if (!area) return;
+
+            const smallBox = 'ans-input math-font text-center text-xl sm:text-2xl font-extrabold text-indigo-900 bg-indigo-50/70 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/20 focus:bg-white transition-all py-1.5 px-2 w-16 sm:w-20';
+            const wideBox = 'ans-input math-font text-center text-2xl sm:text-3xl font-extrabold text-indigo-900 bg-indigo-50/70 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/20 focus:bg-white transition-all py-1.5 px-3 w-28 sm:w-32';
+
+            let html = '';
+
+            if (q.type === 'A') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-indigo-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-base sm:text-xl leading-loose text-center space-y-3">
+                        <div>
+                            <input type="text" id="ans-0" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="幾個百" class="${smallBox} inline-block mx-1 align-middle" />
+                            <span>個百、</span>
+                            <input type="text" id="ans-1" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="幾個十" class="${smallBox} inline-block mx-1 align-middle" />
+                            <span>個十和</span>
+                            <input type="text" id="ans-2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="幾個一" class="${smallBox} inline-block mx-1 align-middle" />
+                            <span>個一，</span>
+                        </div>
+                        <div>
+                            <span>合起來是</span>
+                            <input type="text" id="ans-3" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="合起來是多少" class="${wideBox} inline-block mx-1.5 align-middle" />
+                        </div>
+                    </div>
+                `;
+            } else if (q.type === 'B_digit') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-indigo-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-base sm:text-xl leading-loose text-center">
+                        <span>「百位」數字是</span>
+                        <input type="text" id="ans-0" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="百位數字" class="${smallBox} inline-block mx-1.5 align-middle" />
+                        <span>，表示有</span>
+                        <input type="text" id="ans-1" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="幾個百" class="${smallBox} inline-block mx-1.5 align-middle" />
+                        <span>個百。</span>
+                    </div>
+                `;
+            } else if (q.type === 'B_place_name') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-indigo-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                        ${q.options.map(opt => `
+                            <button type="button" data-place="${opt}" onclick="selectPlaceOption('${opt}')"
+                                class="place-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-slate-50 text-slate-800 hover:border-indigo-500 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer min-w-[5.5rem]">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (q.type === 'C_convert') {
+                html = `
+                    <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                        <span class="math-font text-indigo-700 mr-1">(${q.labelNo})</span>${q.questionText}
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+                        <span>${q.prefixText}</span>
+                        <input type="text" id="ans-0" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="換算結果"
+                            class="${wideBox}" />
+                        ${q.suffixText ? `<span>${q.suffixText}</span>` : ''}
+                    </div>
+                `;
+            }
+
+            area.innerHTML = html;
+
+            // 綁定輸入框數字過濾與鍵盤操作
+            const inputs = Array.from(area.querySelectorAll('.ans-input'));
+            inputs.forEach((inp, idx) => {
+                inp.addEventListener('input', () => {
+                    if (isCurrentQuestionSolved) return;
+                    inp.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'border-amber-400', 'bg-amber-50');
+                    inp.classList.add('border-slate-300', 'bg-indigo-50/70', 'text-indigo-900');
+                    inp.value = inp.value.replace(/[^0-9]/g, '');
+                });
+                inp.addEventListener('focus', () => inp.select());
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        // 若已答對鎖定，按 Enter 不再觸發 checkAnswer()，改引導至下一題或無動作
+                        if (isCurrentQuestionSolved) {
+                            return;
+                        }
+                        if (idx < inputs.length - 1 && inputs[idx + 1].value.trim() === '') {
+                            inputs[idx + 1].focus();
+                        } else {
+                            checkAnswer();
+                        }
+                    }
+                });
+            });
+
+            if (inputs[0]) {
+                inputs[0].focus();
+            }
+        }
+
+        /**
+         * 點選位名選項按鈕（若已答對鎖定則不可再更改）
+         */
+        function selectPlaceOption(opt) {
+            if (isCurrentQuestionSolved) return;
+            selectedPlaceOption = opt;
+            document.querySelectorAll('.place-btn').forEach(btn => {
+                if (btn.dataset.place === opt) {
+                    btn.className = 'place-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm scale-105 transition-all cursor-pointer min-w-[5.5rem]';
+                } else {
+                    btn.className = 'place-btn px-5 py-3 rounded-xl text-base sm:text-lg font-extrabold border-2 border-slate-300 bg-slate-50 text-slate-800 hover:border-indigo-500 hover:bg-indigo-50 active:scale-95 transition-all cursor-pointer min-w-[5.5rem]';
+                }
+            });
+        }
+
+        /**
+         * 對答案邏輯（含嚴格防重複計分與記錄鎖定）
+         */
+        function checkAnswer() {
+            // 1. 第一行防呆攔截：若本題已答對或正在檢查中，直接結束，絕不重複記錄或加分
+            if (isCurrentQuestionSolved || isChecking) {
+                return;
+            }
+
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!feedbackBox) return;
+
+            const q = currentQuestion;
+            let isCorrect = false;
+            let userAnswerDisplay = '';
+            let correctAnswerDisplay = '';
+            let wrongHint = '';
+
+            // 2. 驗證各題型是否填寫完整（若未填寫完整，直接 return 且不改變 isCurrentQuestionSolved）
+            if (q.type === 'A') {
+                const i0 = document.getElementById('ans-0');
+                const i1 = document.getElementById('ans-1');
+                const i2 = document.getElementById('ans-2');
+                const i3 = document.getElementById('ans-3');
+
+                if (!i0 || !i1 || !i2 || !i3 ||
+                    i0.value.trim() === '' || i1.value.trim() === '' || i2.value.trim() === '' || i3.value.trim() === '') {
+                    showWarning('⚠️ 還有空格沒有填完喔！請把百、十、一和合起來的數字都填好。');
+                    return;
+                }
+
+                const v0 = Number(i0.value.trim());
+                const v1 = Number(i1.value.trim());
+                const v2 = Number(i2.value.trim());
+                const v3 = Number(i3.value.trim());
+
+                const ok0 = v0 === q.hundreds;
+                const ok1 = v1 === q.tens;
+                const ok2 = v2 === q.ones;
+                const ok3 = v3 === q.totalValue;
+
+                markInputResult(i0, ok0);
+                markInputResult(i1, ok1);
+                markInputResult(i2, ok2);
+                markInputResult(i3, ok3);
+
+                isCorrect = ok0 && ok1 && ok2 && ok3;
+                userAnswerDisplay = `${v0}個百、${v1}個十、${v2}個一（${v3}）`;
+                correctAnswerDisplay = `${q.hundreds}個百、${q.tens}個十、${q.ones}個一（${q.totalValue}）`;
+                wrongHint = '再數數看百格板、十條和小積木各有多少個，十位沒有積木時要寫 0 喔！';
+            } else if (q.type === 'B_digit') {
+                const i0 = document.getElementById('ans-0');
+                const i1 = document.getElementById('ans-1');
+
+                if (!i0 || !i1 || i0.value.trim() === '' || i1.value.trim() === '') {
+                    showWarning('⚠️ 請把「百位」數字和表示幾個百都填寫完成喔！');
+                    return;
+                }
+
+                const v0 = Number(i0.value.trim());
+                const v1 = Number(i1.value.trim());
+                const ok0 = v0 === q.correctDigit;
+                const ok1 = v1 === q.correctCount;
+
+                markInputResult(i0, ok0);
+                markInputResult(i1, ok1);
+
+                isCorrect = ok0 && ok1;
+                userAnswerDisplay = `百位數字 ${v0}，表示 ${v1} 個百`;
+                correctAnswerDisplay = `百位數字 ${q.correctDigit}，表示 ${q.correctCount} 個百`;
+                wrongHint = `從右邊數起第 3 位才是「百位」喔！看看 ${q.targetNumber} 的百位是哪一個數字。`;
+            } else if (q.type === 'B_place_name') {
+                if (!selectedPlaceOption) {
+                    showWarning('⚠️ 請先點選一個位名按鈕再按「對答案」喔！');
+                    return;
+                }
+
+                isCorrect = selectedPlaceOption === q.highlightPlace;
+                userAnswerDisplay = selectedPlaceOption;
+                correctAnswerDisplay = q.highlightPlace;
+                wrongHint = `從右邊數起第 1 位是個位、第 2 位是十位、第 3 位是百位，再看一次 ${q.targetNumber} 喔！`;
+            } else if (q.type === 'C_convert') {
+                const i0 = document.getElementById('ans-0');
+                if (!i0 || i0.value.trim() === '') {
+                    showWarning('⚠️ 還沒有填寫答案喔！請輸入數字後再按「對答案」。');
+                    return;
+                }
+
+                const v0 = Number(i0.value.trim());
+                isCorrect = v0 === q.totalValue;
+                markInputResult(i0, isCorrect);
+
+                userAnswerDisplay = q.suffixText ? `${v0} ${q.suffixText}` : `${v0}`;
+                correctAnswerDisplay = q.suffixText ? `${q.totalValue} ${q.suffixText}` : `${q.totalValue}`;
+                wrongHint = '記得「10 個一 = 10」、「10 個十 = 100」、「10 個百 = 1000」，可以點右上角提示查看位值表！';
+            }
+
+            isChecking = true;
+
+            // 3. 寫入作答紀錄（僅執行這一次）
+            addAttemptRecord({
+                labelNo: q.labelNo,
+                category: q.category,
+                questionText: `(${q.labelNo}) ${q.questionText}`,
+                userAnswer: userAnswerDisplay,
+                correctAnswer: correctAnswerDisplay,
+                isCorrect
+            });
+
+            void feedbackBox.offsetWidth;
+
+            if (isCorrect) {
+                // ★ 4. 確認答對的瞬間：立刻設為 true 並鎖定按鈕與輸入框，防止再次點擊重複記錄或計分
+                isCurrentQuestionSolved = true;
+                solvedCount++;
+
+                setCheckButtonLocked(true);
+
+                // 鎖定所有輸入框與選項按鈕，避免答對後又被改動
+                document.querySelectorAll('.ans-input').forEach(inp => {
+                    inp.disabled = true;
+                });
+                document.querySelectorAll('.place-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.pointerEvents = 'none';
+                });
+
+                if (currentIndex >= presetQuestions.length) {
+                    const badge = document.getElementById('progress-badge');
+                    if (badge) {
+                        badge.textContent = `隨機挑戰：第 ${currentIndex + 1} 題（已答對 ${solvedCount} 題）`;
+                    }
+                }
+
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 text-center font-bold text-sm sm:text-base shadow-2xs animate-pop">
+                        ✅ 正確！${q.explanation}（請按「下一題」繼續）
+                    </div>
+                `;
+            } else {
+                // 答錯時保持 isCurrentQuestionSolved = false，允許學生修改後再按一次「對答案」
+                isCurrentQuestionSolved = false;
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-center font-medium text-sm sm:text-base animate-shake">
+                        ❌ 再加油！${wrongHint}
+                    </div>
+                `;
+            }
+
+            isChecking = false;
+        }
+
+        function showWarning(msg) {
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!feedbackBox) return;
+            feedbackBox.innerHTML = `
+                <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-center font-medium text-sm sm:text-base">
+                    ${msg}
+                </div>
+            `;
+        }
+
+        function markInputResult(inp, ok) {
+            inp.classList.remove('border-slate-300', 'bg-indigo-50/70', 'text-indigo-900', 'border-red-500', 'bg-red-50', 'text-red-700', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+            if (ok) {
+                inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+            } else {
+                inp.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+            }
+        }
+
+        function nextQuestion() {
+            loadQuestion(currentIndex + 1);
+        }
+
+        /* ================= 作答紀錄與學習統計管理 ================= */
+
+        function loadHistoryFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        attemptHistory = parsed;
+                    }
+                }
+            } catch (e) {
+                attemptHistory = [];
+            }
+            renderHistory();
+        }
+
+        function saveHistoryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(attemptHistory));
+            } catch (e) {
+                // 忽略儲存限制
+            }
+        }
+
+        function addAttemptRecord({ labelNo, category, questionText, userAnswer, correctAnswer, isCorrect }) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+            attemptHistory.push({
+                seq: attemptHistory.length + 1,
+                labelNo,
+                category,
+                questionText,
+                userAnswer,
+                correctAnswer,
+                isCorrect,
+                timestamp: timeStr
+            });
+
+            saveHistoryToStorage();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const total = attemptHistory.length;
+            const correctTotal = attemptHistory.filter(r => r.isCorrect).length;
+            const accuracy = total === 0 ? 0 : Math.round((correctTotal / total) * 100);
+
+            const elTotal = document.getElementById('stat-total');
+            const elCorrect = document.getElementById('stat-correct');
+            const elAccuracy = document.getElementById('stat-accuracy');
+
+            if (elTotal) elTotal.textContent = total;
+            if (elCorrect) elCorrect.textContent = correctTotal;
+            if (elAccuracy) elAccuracy.textContent = `${accuracy}%`;
+
+            const tbody = document.getElementById('history-table-body');
+            if (!tbody) return;
+
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-400 text-sm">
+                            尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const reversed = [...attemptHistory].reverse();
+            tbody.innerHTML = reversed.map(rec => {
+                const badgeStyle = rec.category === '位值積木點數'
+                    ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
+                    : (rec.category === '位值表位名辨識'
+                        ? 'bg-purple-50 text-purple-800 border-purple-200'
+                        : 'bg-blue-50 text-blue-800 border-blue-200');
+
+                const statusBadge = rec.isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ 正確</span>`
+                    : `<div class="flex flex-col items-center gap-0.5">
+                           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">✗ 再加油</span>
+                           <span class="text-[11px] text-slate-500">正解：<strong class="text-slate-700">${rec.correctAnswer}</strong></span>
+                       </div>`;
+
+                const userStyle = rec.isCorrect ? 'text-emerald-700' : 'text-red-600';
+
+                return `
+                    <tr class="hover:bg-indigo-50/30 transition-colors">
+                        <td class="py-2.5 px-3 sm:px-4 text-center math-font font-bold text-slate-500">
+                            <div>#${rec.seq}</div>
+                            <div class="text-[11px] text-slate-400">${rec.timestamp}</div>
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4">
+                            <span class="inline-block px-2 py-0.5 rounded border text-xs font-bold ${badgeStyle}">${rec.category}</span>
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-medium text-slate-800">
+                            ${rec.questionText}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-extrabold ${userStyle}">
+                            ${rec.userAnswer}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 text-center">
+                            ${statusBadge}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function requestClearHistory() {
+            const btn = document.getElementById('btn-clear-history');
+            if (!btn || attemptHistory.length === 0) return;
+
+            if (btn.dataset.confirming === 'true') {
+                attemptHistory = [];
+                saveHistoryToStorage();
+                renderHistory();
+                btn.dataset.confirming = 'false';
+                btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                if (confirmClearTimeout) clearTimeout(confirmClearTimeout);
+            } else {
+                btn.dataset.confirming = 'true';
+                btn.innerHTML = `<span>⚠️</span><span>確定清除？</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-red-600 border border-red-600 hover:bg-red-700 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                confirmClearTimeout = setTimeout(() => {
+                    btn.dataset.confirming = 'false';
+                    btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                }, 3500);
+            }
+        }
+
+        function exportCSV() {
+            if (attemptHistory.length === 0) {
+                showWarning('ℹ️ 目前沒有作答紀錄可以匯出喔！');
+                return;
+            }
+
+            const headers = ['作答次序', '題號', '題型', '題目內容', '你的作答', '正確答案', '結果', '作答時間'];
+            const rows = attemptHistory.map(r => [
+                r.seq,
+                `"(${r.labelNo})"`,
+                `"${r.category}"`,
+                `"${r.questionText}"`,
+                `"${r.userAnswer}"`,
+                `"${r.correctAnswer}"`,
+                r.isCorrect ? '正確' : '再加油',
+                r.timestamp
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `認識百位與1000以內位值換算作答紀錄_${dateTag}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        /* ================= 初始化啟動 ================= */
+        let isInitialized = false;
+        function init() {
+            if (isInitialized) return;
+            isInitialized = true;
+            loadHistoryFromStorage();
+            loadQuestion(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>

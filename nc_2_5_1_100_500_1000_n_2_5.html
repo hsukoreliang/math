@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NC-2-5-1 認識100元、500元、1000元等錢幣與數錢、換錢、付錢、找錢</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fefce8;
+            color: #1e293b;
+        }
+        .math-font {
+            font-family: 'Roboto Mono', 'Noto Sans TC', monospace;
+        }
+        /* 隱藏數字輸入框上下箭頭 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* 錯誤晃動動畫 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        /* 答對彈跳動畫 */
+        @keyframes pop {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 sm:px-6">
+
+    <!-- 主容器 -->
+    <main class="w-full max-w-2xl space-y-5">
+
+        <!-- 1. 頂部學習重點提醒卡片 -->
+        <header class="bg-white border border-amber-300 border-l-[6px] border-l-amber-600 rounded-r-xl rounded-l-sm shadow-sm p-4 sm:p-5">
+            <h1 class="text-base sm:text-lg font-bold text-amber-900 leading-snug mb-2.5">
+                NC-2-5-1 認識100元、500元、1000元等錢幣，並能用1000元以內的錢來數錢、換錢、付錢、找錢（對應課綱 N-2-5）
+            </h1>
+            <div class="text-sm sm:text-base text-slate-700 leading-relaxed space-y-1.5">
+                <p class="font-bold text-slate-900">重點提醒：</p>
+                <ul class="space-y-1.5 pl-1">
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-blue-900 bg-blue-100 border border-blue-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">換錢規則</span>
+                        <span><strong class="text-blue-800">1 張 1000 元</strong> ＝ <strong class="text-amber-800">2 張 500 元</strong> ＝ <strong class="text-rose-800">10 張 100 元</strong>；<strong class="text-amber-800">1 張 500 元</strong> ＝ <strong class="text-rose-800">5 張 100 元</strong>。</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-emerald-900 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">較小幣值</span>
+                        <span>數錢與付錢時，也要留意 <strong class="text-slate-900">50 元、10 元、5 元、1 元</strong> 等已學過的硬幣，先算大面額再加小面額更不容易算錯！</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="shrink-0 font-extrabold text-orange-900 bg-orange-100 border border-orange-300 px-2 py-0.5 rounded-md text-xs sm:text-sm mt-0.5">付錢與找錢</span>
+                        <span>找錢是「<strong class="text-slate-900">付出的錢 − 物品的價錢</strong>」，也可以從物品價錢往上數到付出的錢，看看差幾元就是找回幾元。</span>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- 小節標題與進度指示 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 bg-amber-600 rounded-full inline-block"></span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+                    1000 元以內錢幣大挑戰
+                </h2>
+            </div>
+            <span id="progress-badge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-950">
+                基礎範例：第 1 題 / 共 6 題
+            </span>
+        </div>
+
+        <!-- 2. 單題互動卡片 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-md overflow-hidden">
+
+            <!-- 頂部工具列：括號題號、題型標籤與「顯示錢幣提示」切換按鈕 -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-slate-200 py-3.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="question-number-badge" class="math-font text-sm sm:text-base font-extrabold text-amber-950 bg-white px-2.5 py-0.5 rounded-md border border-amber-300">
+                        (1)
+                    </span>
+                    <span id="category-badge" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-2xs">
+                        數錢
+                    </span>
+                </div>
+
+                <!-- 顯示錢幣提示開關 -->
+                <button type="button" id="btn-toggle-hint" onclick="toggleMoneyHint()"
+                    class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-950 bg-white border border-amber-300 hover:bg-amber-50 active:scale-95 transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <span>💰</span>
+                    <span id="hint-btn-text">顯示錢幣提示</span>
+                </button>
+            </div>
+
+            <!-- 可展開的「錢幣提示」面板 -->
+            <div id="money-hint-panel" class="hidden bg-amber-50/95 border-b border-amber-200 px-4 sm:px-6 py-3.5 transition-all">
+                <div class="max-w-xl mx-auto space-y-1.5 text-xs sm:text-sm text-amber-950">
+                    <div id="hint-breakdown-line" class="font-extrabold text-amber-900"></div>
+                    <div id="hint-strategy-line" class="font-medium text-slate-700 leading-relaxed"></div>
+                </div>
+            </div>
+
+            <!-- 題目作答主區域 -->
+            <div class="p-4 sm:p-7 flex flex-col items-center justify-center bg-white">
+
+                <!-- 動態 SVG 鈔票與硬幣展示區 -->
+                <div id="svg-illustration-wrapper" class="w-full max-w-[520px] bg-amber-50/40 border border-slate-200 rounded-2xl p-2.5 sm:p-3.5 mb-4 flex items-center justify-center">
+                    <svg id="money-svg" viewBox="0 0 520 215" class="w-full h-auto select-none" aria-label="錢幣與鈔票圖示">
+                        <!-- 由 JavaScript 動態繪製 -->
+                    </svg>
+                </div>
+
+                <!-- 互動式「動手點錢小算盤」（點擊下方錢幣可累積算錢，支援多元策略） -->
+                <div class="w-full max-w-xl bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold text-slate-700">🧮 動手點錢小算盤（點選錢幣幫忙加總）：</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full math-font">
+                                累積：<span id="calc-running-sum">0</span> 元
+                            </span>
+                            <button type="button" onclick="resetHelperSum()"
+                                class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 cursor-pointer">
+                                歸零
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <button type="button" onclick="addHelperCoin(1000)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-900 border border-blue-300 hover:bg-blue-200 active:scale-95 transition cursor-pointer math-font">+1000</button>
+                        <button type="button" onclick="addHelperCoin(500)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-300 hover:bg-amber-200 active:scale-95 transition cursor-pointer math-font">+500</button>
+                        <button type="button" onclick="addHelperCoin(100)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-900 border border-rose-300 hover:bg-rose-200 active:scale-95 transition cursor-pointer math-font">+100</button>
+                        <button type="button" onclick="addHelperCoin(50)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-yellow-100 text-yellow-950 border border-yellow-300 hover:bg-yellow-200 active:scale-95 transition cursor-pointer math-font">+50</button>
+                        <button type="button" onclick="addHelperCoin(10)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-300 hover:bg-teal-200 active:scale-95 transition cursor-pointer math-font">+10</button>
+                        <button type="button" onclick="addHelperCoin(5)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 active:scale-95 transition cursor-pointer math-font">+5</button>
+                        <button type="button" onclick="addHelperCoin(1)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300 hover:bg-slate-300 active:scale-95 transition cursor-pointer math-font">+1</button>
+                    </div>
+                </div>
+
+                <!-- 題目敘述與作答輸入區 -->
+                <div id="question-content-area" class="w-full flex flex-col items-center justify-center gap-3.5 text-base sm:text-xl font-bold text-slate-800">
+                    <!-- 由 JavaScript 動態渲染 -->
+                </div>
+
+                <!-- 即時回饋與防重複提示顯示區 -->
+                <div id="feedback-box" class="w-full max-w-lg mt-5 min-h-[3.75rem] flex items-center justify-center">
+                    <p class="text-slate-400 text-sm text-center">
+                        請填寫數字後按 Enter 鍵，或點擊下方「對答案」按鈕
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. 底部主操作按鈕區：對答案、下一題 -->
+        <footer class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button type="button" id="btn-check" onclick="checkAnswer()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-amber-600 hover:bg-amber-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                <span>✔</span>
+                <span>對答案</span>
+            </button>
+
+            <button type="button" id="btn-next" onclick="nextQuestion()"
+                class="w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-amber-950 bg-amber-100 border-2 border-amber-300 hover:bg-amber-200 active:scale-95 transition-all text-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>下一題</span>
+                <span>➔</span>
+            </button>
+        </footer>
+
+        <!-- 4. 作答紀錄與學習統計區塊 -->
+        <section class="bg-white border-2 border-slate-300 rounded-2xl shadow-sm overflow-hidden mt-6">
+            <!-- 紀錄標題與操作按鈕列 -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📋</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800">作答紀錄</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="exportCSV()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-950 bg-white border border-amber-300 hover:bg-amber-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>📥</span>
+                        <span>匯出紀錄 (CSV)</span>
+                    </button>
+                    <button type="button" id="btn-clear-history" onclick="requestClearHistory()"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer">
+                        <span>🗑️</span>
+                        <span>清除紀錄</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 統計數據卡片列 -->
+            <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50/70 border-b border-slate-200 py-3 px-2 text-center">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">總作答數</div>
+                    <div id="stat-total" class="math-font text-lg sm:text-xl font-extrabold text-slate-800 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對數</div>
+                    <div id="stat-correct" class="math-font text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">答對率</div>
+                    <div id="stat-accuracy" class="math-font text-lg sm:text-xl font-extrabold text-amber-800 mt-0.5">0%</div>
+                </div>
+            </div>
+
+            <!-- 作答紀錄表格 -->
+            <div class="overflow-x-auto max-h-80 overflow-y-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+                        <tr>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center w-14">次序</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題型</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">題目</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">使用者輸入</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold text-center">是否正確</th>
+                            <th class="py-2.5 px-3 sm:px-4 font-bold">時間</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
+                                尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 6 道內建基礎題目（題號以 (1)、(2)... 標示），涵蓋 1000 元以內的：
+         * (1) 數錢：500元鈔票 + 100元鈔票 + 50元與10元硬幣 -> 680 元
+         * (2) 換錢：1 張 1000 元換成 100 元鈔票 -> 10 張
+         * (3) 換錢：1 張 500 元換成 100 元鈔票 -> 5 張
+         * (4) 付錢／湊錢：買 460 元的背包，付 1 張 500 元夠不夠、怎麼付 -> 付 500 元（1 張 500 元或 5 張 100 元）
+         * (5) 找錢：買 235 元的故事書，付 1 張 500 元，找回幾元 -> 265 元
+         * (6) 找錢：買 680 元的球鞋，付 1 張 1000 元，找回幾元 -> 320 元
+         */
+        const presetQuestions = [
+            {
+                category: '數錢',
+                labelNo: 1,
+                coins: [
+                    { denom: 500, count: 1 },
+                    { denom: 100, count: 1 },
+                    { denom: 50, count: 1 },
+                    { denom: 10, count: 3 }
+                ],
+                storyPrompt: '數一數，桌上一共有多少元？',
+                prefixText: '一共有',
+                suffixText: '元',
+                answer: 680,
+                answerDisplay: '680 元',
+                hintBreakdown: '錢幣拆解：500 × 1 ＝ 500，100 × 1 ＝ 100，50 × 1 ＝ 50，10 × 3 ＝ 30。',
+                hintStrategy: '解題策略：500 ＋ 100 ＝ 600，再加 50 是 650，最後加 30 就是 680 元！',
+                explanation: '500 ＋ 100 ＋ 50 ＋ 30 ＝ 680 元！'
+            },
+            {
+                category: '換錢',
+                labelNo: 2,
+                coins: [
+                    { denom: 1000, count: 1 }
+                ],
+                storyPrompt: '把 1 張 1000 元鈔票全部換成 100 元鈔票，可以換成幾張 100 元？',
+                prefixText: '可以換成',
+                suffixText: '張 100 元',
+                answer: 10,
+                answerDisplay: '10 張 100 元',
+                hintBreakdown: '錢幣拆解：1 張 1000 元 ＝ 2 張 500 元，1 張 500 元 ＝ 5 張 100 元。',
+                hintStrategy: '解題策略：5 ＋ 5 ＝ 10，所以 1 張 1000 元可以換成 10 張 100 元！',
+                explanation: '1 張 1000 元可以換成 10 張 100 元！'
+            },
+            {
+                category: '換錢',
+                labelNo: 3,
+                coins: [
+                    { denom: 500, count: 1 }
+                ],
+                storyPrompt: '小美有 1 張 500 元鈔票，想全部換成 100 元鈔票，可以換成幾張？',
+                prefixText: '可以換成',
+                suffixText: '張 100 元',
+                answer: 5,
+                answerDisplay: '5 張 100 元',
+                hintBreakdown: '錢幣拆解：100、200、300、400、500，一共數了 5 個一百。',
+                hintStrategy: '解題策略：1 張 500 元就是 5 個 100 元，所以可以換成 5 張 100 元！',
+                explanation: '1 張 500 元可以換成 5 張 100 元！'
+            },
+            {
+                category: '付錢',
+                labelNo: 4,
+                coins: [
+                    { denom: 500, count: 1 }
+                ],
+                storyPrompt: '一個書包賣 380 元，小明只有 100 元鈔票，最少要付幾張 100 元才夠？',
+                prefixText: '最少要付',
+                suffixText: '張 100 元',
+                answer: 4,
+                answerDisplay: '4 張 100 元',
+                hintBreakdown: '錢幣拆解：3 張 100 元是 300 元（不夠），4 張 100 元是 400 元（380 ≤ 400，夠付）。',
+                hintStrategy: '解題策略：380 元比 300 元多、比 400 元少，所以最少要拿出 4 張 100 元才夠付！',
+                explanation: '4 張 100 元是 400 元，大於 380 元，所以最少要付 4 張 100 元！'
+            },
+            {
+                category: '找錢',
+                labelNo: 5,
+                coins: [
+                    { denom: 500, count: 1 }
+                ],
+                storyPrompt: '買一本 230 元的筆記本，付了 1 張 500 元，老闆應該找回幾元？',
+                prefixText: '應該找回',
+                suffixText: '元',
+                answer: 270,
+                answerDisplay: '270 元',
+                hintBreakdown: '錢幣拆解：付出的錢是 500 元，筆記本價錢是 230 元。',
+                hintStrategy: '解題策略：從 230 往上數到 500（先加 70 到 300，再加 200 到 500），70 ＋ 200 ＝ 270 元！',
+                explanation: '500 − 230 ＝ 270 元，老闆應該找回 270 元！'
+            },
+            {
+                category: '找錢',
+                labelNo: 6,
+                coins: [
+                    { denom: 1000, count: 1 }
+                ],
+                storyPrompt: '買一組 650 元的積木，付了 1 張 1000 元，老闆應該找回幾元？',
+                prefixText: '應該找回',
+                suffixText: '元',
+                answer: 350,
+                answerDisplay: '350 元',
+                hintBreakdown: '錢幣拆解：付出的錢是 1000 元，積木價錢是 650 元。',
+                hintStrategy: '解題策略：1000 − 650 ＝ 350（或從 650 加 50 到 700，再加 300 到 1000，合起來 350 元）！',
+                explanation: '1000 − 650 ＝ 350 元，老闆應該找回 350 元！'
+            }
+        ];
+
+        const STORAGE_KEY = 'nc_2_5_1_money_1000_records_v1';
+
+        // 嚴格防重複計分狀態變數
+        let isCurrentQuestionSolved = false;
+        let isChecking = false;
+
+        let currentIndex = 0;
+        let currentQuestion = Object.assign({}, presetQuestions[0]);
+        let solvedCount = 0;
+        let attemptHistory = [];
+        let showMoneyHint = false;
+        let confirmClearTimeout = null;
+        let helperSum = 0;
+
+        /**
+         * 第 (7) 題起自動隨機出題（全部控制在 1000 元以內，涵蓋數錢、換錢、付錢、找錢）
+         */
+        function generateRandomQuestion(index) {
+            const labelNo = index + 1;
+            const cycle = (index - presetQuestions.length) % 4;
+
+            if (cycle === 0) {
+                // 類型 1：數錢（1000 元以內，含大鈔與 50、10、5、1 元）
+                const b500 = randInt(0, 1);
+                const maxB100 = b500 === 1 ? randInt(0, 4) : randInt(1, 8);
+                const b100 = maxB100;
+                const c50 = randInt(0, 1);
+                const c10 = randInt(0, 3);
+                const c5 = randInt(0, 1);
+                const c1 = randInt(0, 4);
+
+                const coins = [];
+                if (b500 > 0) coins.push({ denom: 500, count: b500 });
+                if (b100 > 0) coins.push({ denom: 100, count: b100 });
+                if (c50 > 0) coins.push({ denom: 50, count: c50 });
+                if (c10 > 0) coins.push({ denom: 10, count: c10 });
+                if (c5 > 0) coins.push({ denom: 5, count: c5 });
+                if (c1 > 0) coins.push({ denom: 1, count: c1 });
+
+                const total = coins.reduce((acc, item) => acc + item.denom * item.count, 0);
+                const breakdownStr = coins.map(c => `${c.denom}×${c.count}＝${c.denom * c.count}`).join('，');
+
+                return {
+                    category: '數錢',
+                    labelNo,
+                    coins,
+                    storyPrompt: '數一數，這些鈔票和硬幣合起來一共是多少元？',
+                    prefixText: '一共是',
+                    suffixText: '元',
+                    answer: total,
+                    answerDisplay: `${total} 元`,
+                    hintBreakdown: `錢幣拆解：${breakdownStr}。`,
+                    hintStrategy: `解題策略：先算大面額鈔票，再加 50 元、10 元、5 元和 1 元，合起來是 ${total} 元！`,
+                    explanation: `這些錢合起來一共是 ${total} 元！`
+                };
+            } else if (cycle === 1) {
+                // 類型 2：換錢（1000 元或 500 元換成 100 元，或 100 元換成 50 元／10 元）
+                const sub = randInt(0, 2);
+                if (sub === 0) {
+                    return {
+                        category: '換錢',
+                        labelNo,
+                        coins: [{ denom: 1000, count: 1 }],
+                        storyPrompt: '1 張 1000 元可以換成幾張 100 元？',
+                        prefixText: '可以換成',
+                        suffixText: '張 100 元',
+                        answer: 10,
+                        answerDisplay: '10 張 100 元',
+                        hintBreakdown: '錢幣拆解：1000 元裡面有 10 個 100 元。',
+                        hintStrategy: '解題策略：1 張 1000 元 ＝ 10 張 100 元。',
+                        explanation: '1 張 1000 元可以換成 10 張 100 元！'
+                    };
+                } else if (sub === 1) {
+                    return {
+                        category: '換錢',
+                        labelNo,
+                        coins: [{ denom: 500, count: 1 }],
+                        storyPrompt: '1 張 500 元可以換成幾張 100 元？',
+                        prefixText: '可以換成',
+                        suffixText: '張 100 元',
+                        answer: 5,
+                        answerDisplay: '5 張 100 元',
+                        hintBreakdown: '錢幣拆解：500 元裡面有 5 個 100 元。',
+                        hintStrategy: '解題策略：1 張 500 元 ＝ 5 張 100 元。',
+                        explanation: '1 張 500 元可以換成 5 張 100 元！'
+                    };
+                } else {
+                    return {
+                        category: '換錢',
+                        labelNo,
+                        coins: [{ denom: 100, count: 1 }],
+                        storyPrompt: '1 張 100 元全部換成 50 元硬幣，可以換成幾個 50 元？',
+                        prefixText: '可以換成',
+                        suffixText: '個 50 元',
+                        answer: 2,
+                        answerDisplay: '2 個 50 元',
+                        hintBreakdown: '錢幣拆解：50 ＋ 50 ＝ 100 元。',
+                        hintStrategy: '解題策略：2 個 50 元合起來是 100 元，所以可以換成 2 個 50 元！',
+                        explanation: '1 張 100 元可以換成 2 個 50 元！'
+                    };
+                }
+            } else if (cycle === 2) {
+                // 類型 3：付錢（買某價錢物品，最少要付幾張 100 元才夠）
+                const items = ['水彩組', '跳繩', '鉛筆盒', '故事書', '拼圖', '玩具車'];
+                const itemName = items[randInt(0, items.length - 1)];
+                const baseHundreds = randInt(1, 8); // 100 ~ 800
+                const extraTens = randInt(1, 9) * 10; // 10 ~ 90
+                const price = baseHundreds * 100 + extraTens;
+                const needBills = baseHundreds + 1;
+
+                return {
+                    category: '付錢',
+                    labelNo,
+                    coins: [{ denom: 100, count: needBills }],
+                    storyPrompt: `一組${itemName}賣 ${price} 元，如果只用 100 元鈔票付錢，最少要付幾張 100 元才夠？`,
+                    prefixText: '最少要付',
+                    suffixText: '張 100 元',
+                    answer: needBills,
+                    answerDisplay: `${needBills} 張 100 元`,
+                    hintBreakdown: `錢幣拆解：${baseHundreds} 張 100 元是 ${baseHundreds * 100} 元（不夠），${needBills} 張 100 元是 ${needBills * 100} 元。`,
+                    hintStrategy: `解題策略：${price} 元比 ${baseHundreds * 100} 元多，所以要多拿 1 張 100 元，一共付 ${needBills} 張才夠！`,
+                    explanation: `${needBills} 張 100 元是 ${needBills * 100} 元，夠付 ${price} 元的${itemName}！`
+                };
+            } else {
+                // 類型 4：找錢（付 500 元或 1000 元，計算找回幾元）
+                const payBill = Math.random() < 0.5 ? 500 : 1000;
+                const price = payBill === 500
+                    ? randInt(12, 46) * 10
+                    : randInt(35, 92) * 10;
+                const change = payBill - price;
+                const goods = ['書包', '彩繪筆組', '籃球', '益智桌遊', '餐盒', '科學繪本'];
+                const goodName = goods[randInt(0, goods.length - 1)];
+
+                return {
+                    category: '找錢',
+                    labelNo,
+                    coins: [{ denom: payBill, count: 1 }],
+                    storyPrompt: `買一個${goodName}花了 ${price} 元，付了 1 張 ${payBill} 元，應該找回幾元？`,
+                    prefixText: '應該找回',
+                    suffixText: '元',
+                    answer: change,
+                    answerDisplay: `${change} 元`,
+                    hintBreakdown: `錢幣拆解：付出的錢是 ${payBill} 元，${goodName}價錢是 ${price} 元。`,
+                    hintStrategy: `解題策略：${payBill} − ${price} ＝ ${change} 元（或從 ${price} 往上數到 ${payBill}，相差 ${change} 元）。`,
+                    explanation: `${payBill} − ${price} ＝ ${change} 元，應該找回 ${change} 元！`
+                };
+            }
+        }
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /* ================= 動手點錢小算盤 ================= */
+
+        function addHelperCoin(val) {
+            helperSum += val;
+            updateHelperSumUI();
+        }
+
+        function resetHelperSum() {
+            helperSum = 0;
+            updateHelperSumUI();
+        }
+
+        function updateHelperSumUI() {
+            const el = document.getElementById('calc-running-sum');
+            if (el) {
+                el.textContent = helperSum;
+            }
+        }
+
+        /* ================= 動態 SVG 鈔票與硬幣繪製 ================= */
+
+        /**
+         * 繪製單張鈔票 SVG（1000元藍鈔、500元棕/咖啡鈔、100元紅鈔）
+         */
+        function drawBillSVG(x, y, w, h, denom) {
+            let palette = {
+                fill: '#fee2e2',
+                stroke: '#dc2626',
+                innerStroke: '#fca5a5',
+                text: '#991b1b',
+                badgeBg: '#dc2626'
+            };
+            if (denom === 1000) {
+                palette = {
+                    fill: '#dbeafe',
+                    stroke: '#1d4ed8',
+                    innerStroke: '#93c5fd',
+                    text: '#1e3a8a',
+                    badgeBg: '#1d4ed8'
+                };
+            } else if (denom === 500) {
+                palette = {
+                    fill: '#fef3c7',
+                    stroke: '#92400e',
+                    innerStroke: '#fcd34d',
+                    text: '#78350f',
+                    badgeBg: '#92400e'
+                };
+            }
+
+            return `
+                <g transform="translate(${x}, ${y})">
+                    <rect x="0" y="0" width="${w}" height="${h}" rx="5" fill="${palette.fill}" stroke="${palette.stroke}" stroke-width="2" />
+                    <rect x="3" y="3" width="${w - 6}" height="${h - 6}" rx="3.5" fill="none" stroke="${palette.innerStroke}" stroke-width="1" stroke-dasharray="3 2" />
+                    <circle cx="${w * 0.22}" cy="${h * 0.5}" r="${Math.min(w, h) * 0.22}" fill="${palette.innerStroke}" fill-opacity="0.45" />
+                    <text x="${w * 0.62}" y="${h * 0.52}" text-anchor="middle" dominant-baseline="central"
+                        font-size="${denom >= 1000 ? 11.5 : 13}" font-weight="900" fill="${palette.text}"
+                        font-family="'Roboto Mono', sans-serif">${denom}</text>
+                    <text x="${w * 0.5}" y="${h - 5}" text-anchor="middle" font-size="8" font-weight="800" fill="${palette.text}">元</text>
+                </g>
+            `;
+        }
+
+        /**
+         * 繪製單枚硬幣 SVG（50元、10元、5元、1元）
+         */
+        function drawCoinSVG(cx, cy, r, denom) {
+            let style = {
+                fill: '#e2e8f0',
+                stroke: '#475569',
+                text: '#0f172a'
+            };
+            if (denom === 50) {
+                style = { fill: '#fef08a', stroke: '#ca8a04', text: '#854d0e' };
+            } else if (denom === 10) {
+                style = { fill: '#fde68a', stroke: '#b45309', text: '#78350f' };
+            } else if (denom === 5) {
+                style = { fill: '#d1fae5', stroke: '#059669', text: '#065f46' };
+            }
+
+            return `
+                <g transform="translate(${cx}, ${cy})">
+                    <circle cx="0" cy="0" r="${r}" fill="${style.fill}" stroke="${style.stroke}" stroke-width="2" />
+                    <circle cx="0" cy="0" r="${r - 3}" fill="none" stroke="${style.stroke}" stroke-width="0.9" stroke-dasharray="2 2" />
+                    <text x="0" y="0.5" text-anchor="middle" dominant-baseline="central"
+                        font-size="${denom >= 10 ? 10.5 : 11.5}" font-weight="900" fill="${style.text}"
+                        font-family="'Roboto Mono', sans-serif">${denom}</text>
+                </g>
+            `;
+        }
+
+        /**
+         * 根據目前題目動態渲染錢幣／鈔票 SVG 畫面
+         */
+        function renderMoneySVG(q) {
+            const svg = document.getElementById('money-svg');
+            if (!svg) return;
+
+            const parts = [];
+            parts.push(`<rect x="6" y="6" width="508" height="203" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="1.5" />`);
+
+            // 展開所有錢幣項目清單
+            const expanded = [];
+            q.coins.forEach(item => {
+                for (let i = 0; i < item.count; i++) {
+                    expanded.push(item.denom);
+                }
+            });
+
+            const bills = expanded.filter(d => d >= 100);
+            const coins = expanded.filter(d => d < 100);
+
+            // 左側或上方區：鈔票（1000元、500元、100元）
+            const hasBills = bills.length > 0;
+            const hasCoins = coins.length > 0;
+
+            if (hasBills) {
+                const billAreaW = hasCoins ? 310 : 480;
+                const billStartX = hasCoins ? 18 : 20;
+                parts.push(`<text x="${billStartX + billAreaW / 2}" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">鈔票區（100元／500元／1000元）</text>`);
+
+                const bw = 62;
+                const bh = 36;
+                const gapX = 10;
+                const perRow = Math.max(1, Math.floor((billAreaW + gapX) / (bw + gapX)));
+
+                bills.forEach((denom, idx) => {
+                    const col = idx % perRow;
+                    const row = Math.floor(idx / perRow);
+                    const rowCount = Math.min(perRow, bills.length - row * perRow);
+                    const rowW = rowCount * bw + (rowCount - 1) * gapX;
+                    const rx = billStartX + (billAreaW - rowW) / 2 + col * (bw + gapX);
+                    const ry = 40 + row * (bh + 18);
+
+                    parts.push(drawBillSVG(rx, ry, bw, bh, denom));
+                    if (showMoneyHint) {
+                        parts.push(`<text x="${rx + bw / 2}" y="${ry + bh + 11}" text-anchor="middle" font-size="10" font-weight="900" fill="#b45309" font-family="'Roboto Mono', sans-serif">${denom}元</text>`);
+                    }
+                });
+            }
+
+            if (hasCoins) {
+                const coinStartX = hasBills ? 336 : 20;
+                const coinAreaW = hasBills ? 166 : 480;
+
+                if (hasBills) {
+                    parts.push(`<line x1="330" y1="18" x2="330" y2="196" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4" />`);
+                }
+
+                parts.push(`<text x="${coinStartX + coinAreaW / 2}" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">硬幣區（50／10／5／1元）</text>`);
+
+                const r = 16;
+                const gap = 8;
+                const perRow = Math.max(1, Math.floor((coinAreaW + gap) / (r * 2 + gap)));
+
+                coins.forEach((denom, idx) => {
+                    const col = idx % perRow;
+                    const row = Math.floor(idx / perRow);
+                    const rowCount = Math.min(perRow, coins.length - row * perRow);
+                    const rowW = rowCount * (r * 2) + (rowCount - 1) * gap;
+                    const cx = coinStartX + (coinAreaW - rowW) / 2 + r + col * (r * 2 + gap);
+                    const cy = 56 + row * (r * 2 + 16);
+
+                    parts.push(drawCoinSVG(cx, cy, r, denom));
+                    if (showMoneyHint) {
+                        parts.push(`<text x="${cx}" y="${cy + r + 10}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f766e" font-family="'Roboto Mono', sans-serif">${denom}元</text>`);
+                    }
+                });
+            }
+
+            // 底部提示列（開啟「顯示錢幣提示」時顯示總金額或兌換關係）
+            if (showMoneyHint) {
+                parts.push(`
+                    <rect x="24" y="176" width="472" height="24" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+                    <text x="260" y="192" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${currentQuestion.hintBreakdown}</text>
+                `);
+            }
+
+            svg.innerHTML = parts.join('');
+        }
+
+        /**
+         * 更新可展開的「錢幣提示」面板內容
+         */
+        function updateHintPanel(q) {
+            const bLine = document.getElementById('hint-breakdown-line');
+            const sLine = document.getElementById('hint-strategy-line');
+            if (bLine) bLine.textContent = q.hintBreakdown;
+            if (sLine) sLine.textContent = q.hintStrategy;
+        }
+
+        /**
+         * 切換顯示／隱藏「錢幣提示」
+         */
+        function toggleMoneyHint() {
+            showMoneyHint = !showMoneyHint;
+            const panel = document.getElementById('money-hint-panel');
+            const btnText = document.getElementById('hint-btn-text');
+            if (panel && btnText) {
+                if (showMoneyHint) {
+                    panel.classList.remove('hidden');
+                    btnText.textContent = '隱藏錢幣提示';
+                } else {
+                    panel.classList.add('hidden');
+                    btnText.textContent = '顯示錢幣提示';
+                }
+            }
+            renderMoneySVG(currentQuestion);
+        }
+
+        /**
+         * 啟用或鎖定「對答案」按鈕的視覺與互動狀態
+         */
+        function setCheckButtonLocked(locked) {
+            const btnCheck = document.getElementById('btn-check');
+            if (!btnCheck) return;
+
+            if (locked) {
+                btnCheck.disabled = true;
+                btnCheck.style.pointerEvents = 'none';
+                btnCheck.className = 'w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-slate-400 bg-slate-200 border-2 border-slate-300 transition-all text-lg flex items-center justify-center gap-2 cursor-not-allowed opacity-75';
+                btnCheck.innerHTML = '<span>✔</span><span>已答對（請按下一題）</span>';
+            } else {
+                btnCheck.disabled = false;
+                btnCheck.style.pointerEvents = 'auto';
+                btnCheck.className = 'w-full sm:w-48 px-6 py-3.5 rounded-xl font-bold text-white bg-amber-600 hover:bg-amber-700 active:scale-95 transition-all text-lg shadow-md flex items-center justify-center gap-2 cursor-pointer';
+                btnCheck.innerHTML = '<span>✔</span><span>對答案</span>';
+            }
+        }
+
+        /**
+         * 載入指定題號的題目（唯一將 isCurrentQuestionSolved 重設為 false 的地方）
+         */
+        function loadQuestion(index) {
+            currentIndex = index;
+
+            // 重置防重複計分狀態、小算盤與按鈕鎖定
+            isCurrentQuestionSolved = false;
+            isChecking = false;
+            helperSum = 0;
+            updateHelperSumUI();
+            setCheckButtonLocked(false);
+
+            const progressBadge = document.getElementById('progress-badge');
+            const numBadge = document.getElementById('question-number-badge');
+            const catBadge = document.getElementById('category-badge');
+            const feedbackBox = document.getElementById('feedback-box');
+
+            if (index < presetQuestions.length) {
+                currentQuestion = Object.assign({}, presetQuestions[index]);
+                if (progressBadge) {
+                    progressBadge.textContent = `基礎範例：第 ${index + 1} 題 / 共 ${presetQuestions.length} 題`;
+                }
+            } else {
+                currentQuestion = generateRandomQuestion(index);
+                if (progressBadge) {
+                    progressBadge.textContent = `隨機練習：第 ${index + 1} 題（已答對 ${solvedCount} 題）`;
+                }
+            }
+
+            if (numBadge) {
+                numBadge.textContent = `(${currentQuestion.labelNo})`;
+            }
+
+            if (catBadge) {
+                catBadge.textContent = currentQuestion.category;
+                if (currentQuestion.category === '數錢') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '換錢') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-2xs';
+                } else if (currentQuestion.category === '付錢') {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-2xs';
+                } else {
+                    catBadge.className = 'px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-orange-600 text-white shadow-2xs';
+                }
+            }
+
+            updateHintPanel(currentQuestion);
+            renderMoneySVG(currentQuestion);
+            renderQuestionArea(currentQuestion);
+
+            if (feedbackBox) {
+                feedbackBox.innerHTML = `<p class="text-slate-400 text-sm text-center">請填寫數字後按 Enter 鍵，或點擊下方「對答案」按鈕</p>`;
+            }
+        }
+
+        /**
+         * 渲染題目敘述與作答輸入框
+         */
+        function renderQuestionArea(q) {
+            const area = document.getElementById('question-content-area');
+            if (!area) return;
+
+            const boxClass = 'ans-input math-font text-center text-2xl sm:text-3xl font-black text-amber-950 bg-amber-50/70 border-2 border-slate-300 rounded-xl focus:outline-none focus:border-amber-600 focus:ring-4 focus:ring-amber-500/20 focus:bg-white transition-all py-2 px-3 w-28 sm:w-32';
+
+            area.innerHTML = `
+                <p class="text-center text-slate-800 leading-relaxed max-w-xl">
+                    <span class="math-font text-amber-800 mr-1">(${q.labelNo})</span>${q.storyPrompt}
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+                    <span>${q.prefixText}</span>
+                    <input type="text" id="ans-0" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="答案數字"
+                        class="${boxClass}" />
+                    <span>${q.suffixText}</span>
+                </div>
+            `;
+
+            const inp = document.getElementById('ans-0');
+            if (inp) {
+                inp.addEventListener('input', () => {
+                    if (isCurrentQuestionSolved) return;
+                    inp.classList.remove('border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop', 'border-amber-400');
+                    inp.classList.add('border-slate-300', 'bg-amber-50/70', 'text-amber-950');
+                    inp.value = inp.value.replace(/[^0-9]/g, '');
+                });
+
+                inp.addEventListener('focus', () => inp.select());
+
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (isCurrentQuestionSolved) {
+                            return;
+                        }
+                        checkAnswer();
+                    }
+                });
+
+                inp.focus();
+            }
+        }
+
+        /**
+         * 對答案邏輯（含嚴格防重複計分與記錄鎖定）
+         */
+        function checkAnswer() {
+            // 1. 若本題已答對鎖定或正在檢查中，直接結束，絕不重複記錄或再次算作答對一題
+            if (isCurrentQuestionSolved || isChecking) {
+                return;
+            }
+
+            const inp = document.getElementById('ans-0');
+            const feedbackBox = document.getElementById('feedback-box');
+            if (!inp || !feedbackBox) return;
+
+            const rawVal = inp.value.trim();
+            if (rawVal === '') {
+                inp.classList.remove('border-slate-300');
+                inp.classList.add('border-amber-500', 'bg-amber-100/70');
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-center font-medium text-sm sm:text-base">
+                        ⚠️ 還沒有填寫數字喔！請輸入答案後再按「對答案」。
+                    </div>
+                `;
+                inp.focus();
+                return;
+            }
+
+            isChecking = true;
+
+            const userVal = Number(rawVal);
+            const q = currentQuestion;
+            const isCorrect = userVal === q.answer;
+            const userInputText = `${userVal} ${q.suffixText}`;
+
+            // 2. 寫入唯一一筆作答紀錄
+            addAttemptRecord({
+                labelNo: q.labelNo,
+                category: q.category,
+                questionText: `(${q.labelNo}) ${q.storyPrompt}`,
+                userAnswer: userInputText,
+                correctAnswer: q.answerDisplay,
+                isCorrect
+            });
+
+            inp.classList.remove('border-slate-300', 'bg-amber-50/70', 'text-amber-950', 'border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop');
+            void feedbackBox.offsetWidth;
+
+            if (isCorrect) {
+                // ★ 3. 確認答對的瞬間：立刻設為 true 並鎖定按鈕與輸入框，防止再次點擊重複記錄或再算答對一題
+                isCurrentQuestionSolved = true;
+                solvedCount++;
+
+                setCheckButtonLocked(true);
+
+                inp.disabled = true;
+                inp.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700', 'animate-pop');
+
+                if (currentIndex >= presetQuestions.length) {
+                    const badge = document.getElementById('progress-badge');
+                    if (badge) {
+                        badge.textContent = `隨機練習：第 ${currentIndex + 1} 題（已答對 ${solvedCount} 題）`;
+                    }
+                }
+
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 text-center font-bold text-sm sm:text-base shadow-2xs animate-pop">
+                        ✅ 答對了！${q.explanation}（請按「下一題」繼續）
+                    </div>
+                `;
+            } else {
+                // 答錯時保持 isCurrentQuestionSolved = false，允許修改後再次對答案
+                isCurrentQuestionSolved = false;
+                inp.classList.add('border-red-500', 'bg-red-50', 'text-red-700', 'animate-shake');
+
+                feedbackBox.innerHTML = `
+                    <div class="w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-300 text-red-800 text-center font-medium text-sm sm:text-base animate-shake">
+                        ❌ 再算算看喔！${q.hintStrategy}
+                    </div>
+                `;
+                inp.focus();
+                inp.select();
+            }
+
+            isChecking = false;
+        }
+
+        function nextQuestion() {
+            loadQuestion(currentIndex + 1);
+        }
+
+        /* ================= 作答紀錄與學習統計管理 ================= */
+
+        function loadHistoryFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        attemptHistory = parsed;
+                    }
+                }
+            } catch (e) {
+                attemptHistory = [];
+            }
+            renderHistory();
+        }
+
+        function saveHistoryToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(attemptHistory));
+            } catch (e) {
+                // 忽略儲存限制
+            }
+        }
+
+        function addAttemptRecord({ labelNo, category, questionText, userAnswer, correctAnswer, isCorrect }) {
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+            attemptHistory.push({
+                seq: attemptHistory.length + 1,
+                labelNo,
+                category,
+                questionText,
+                userAnswer,
+                correctAnswer,
+                isCorrect,
+                timestamp: timeStr
+            });
+
+            saveHistoryToStorage();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const total = attemptHistory.length;
+            const correctTotal = attemptHistory.filter(r => r.isCorrect).length;
+            const accuracy = total === 0 ? 0 : Math.round((correctTotal / total) * 100);
+
+            const elTotal = document.getElementById('stat-total');
+            const elCorrect = document.getElementById('stat-correct');
+            const elAccuracy = document.getElementById('stat-accuracy');
+
+            if (elTotal) elTotal.textContent = total;
+            if (elCorrect) elCorrect.textContent = correctTotal;
+            if (elAccuracy) elAccuracy.textContent = `${accuracy}%`;
+
+            const tbody = document.getElementById('history-table-body');
+            if (!tbody) return;
+
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
+                            尚未有作答紀錄，按下「對答案」後會自動記錄在這裡！
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const reversed = [...attemptHistory].reverse();
+            tbody.innerHTML = reversed.map(rec => {
+                const badgeStyle = rec.category === '數錢'
+                    ? 'bg-amber-50 text-amber-900 border-amber-200'
+                    : (rec.category === '換錢'
+                        ? 'bg-blue-50 text-blue-900 border-blue-200'
+                        : (rec.category === '付錢'
+                            ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                            : 'bg-orange-50 text-orange-900 border-orange-200'));
+
+                const statusBadge = rec.isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ 是</span>`
+                    : `<div class="flex flex-col items-center gap-0.5">
+                           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">✗ 否</span>
+                           <span class="text-[11px] text-slate-500">正解：<strong class="text-slate-700">${rec.correctAnswer}</strong></span>
+                       </div>`;
+
+                const userStyle = rec.isCorrect ? 'text-emerald-700' : 'text-red-600';
+
+                return `
+                    <tr class="hover:bg-amber-50/30 transition-colors">
+                        <td class="py-2.5 px-3 sm:px-4 text-center math-font font-bold text-slate-500">
+                            #${rec.seq}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4">
+                            <span class="inline-block px-2 py-0.5 rounded border text-xs font-bold ${badgeStyle}">${rec.category}</span>
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-medium text-slate-800">
+                            ${rec.questionText}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 font-extrabold math-font ${userStyle}">
+                            ${rec.userAnswer}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 text-center">
+                            ${statusBadge}
+                        </td>
+                        <td class="py-2.5 px-3 sm:px-4 math-font text-slate-500 text-xs">
+                            ${rec.timestamp}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function requestClearHistory() {
+            const btn = document.getElementById('btn-clear-history');
+            if (!btn || attemptHistory.length === 0) return;
+
+            if (btn.dataset.confirming === 'true') {
+                attemptHistory = [];
+                saveHistoryToStorage();
+                renderHistory();
+                btn.dataset.confirming = 'false';
+                btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                if (confirmClearTimeout) clearTimeout(confirmClearTimeout);
+            } else {
+                btn.dataset.confirming = 'true';
+                btn.innerHTML = `<span>⚠️</span><span>確定清除？</span>`;
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-red-600 border border-red-600 hover:bg-red-700 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                confirmClearTimeout = setTimeout(() => {
+                    btn.dataset.confirming = 'false';
+                    btn.innerHTML = `<span>🗑️</span><span>清除紀錄</span>`;
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-red-600 bg-white border border-red-200 hover:bg-red-50 active:scale-95 transition-all flex items-center gap-1 shadow-2xs cursor-pointer';
+                }, 3500);
+            }
+        }
+
+        function exportCSV() {
+            const feedbackBox = document.getElementById('feedback-box');
+            if (attemptHistory.length === 0) {
+                if (feedbackBox) {
+                    feedbackBox.innerHTML = `
+                        <div class="w-full py-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-center font-medium text-sm">
+                            ℹ️ 目前沒有作答紀錄可以匯出喔！
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            const headers = ['次序', '題型', '題目', '使用者輸入', '正確答案', '是否正確', '時間'];
+            const rows = attemptHistory.map(r => [
+                r.seq,
+                `"${r.category}"`,
+                `"${r.questionText}"`,
+                `"${r.userAnswer}"`,
+                `"${r.correctAnswer}"`,
+                r.isCorrect ? '是' : '否',
+                r.timestamp
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const dateTag = new Date().toISOString().slice(0, 10);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `NC-2-5-1錢幣與找錢作答紀錄_${dateTag}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        /* ================= 初始化啟動 ================= */
+        let isInitialized = false;
+        function init() {
+            if (isInitialized) return;
+            isInitialized = true;
+            loadHistoryFromStorage();
+            loadQuestion(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
